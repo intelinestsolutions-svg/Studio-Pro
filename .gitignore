@@ -1,0 +1,9 @@
+# Runtime data (newsletter sign-ups, enquiries)
+data/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# macOS
+.DS_Store

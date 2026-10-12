@@ -1,0 +1,157 @@
+{
+  "studio": {
+    "name": "Studio Pro",
+    "domain": "prostudio.my",
+    "tagline": "Crafting professional websites that work.",
+    "location": "Kota Kinabalu, Sabah, Malaysia",
+    "phone": "013-869 9933",
+    "whatsapp": "+60138699933",
+    "email": "sales@prostudio.my",
+    "hours": "Monday to Friday, 9am–6pm (Malaysia Time, GMT+8); replies within 1 working day",
+    "social": {
+      "facebook": "https://www.facebook.com/prostudio.my",
+      "instagram": "https://www.instagram.com/prostudio.my"
+    }
+  },
+  "positioning": "Studio Pro builds Kota Kinabalu businesses a fast, custom website — and keeps it secure, updated and ranking with a simple monthly Care Plan. One builder, one fixed price, real support.",
+  "who_we_serve": [
+    "Sabah / Kota Kinabalu small businesses (trades, clinics, restaurants, beauty, professional services, contractors, tour operators, niche retailers)",
+    "Malaysia-wide SMEs who find us online",
+    "Remote / English-language clients needing a fast, custom, hand-coded site"
+  ],
+  "not_for": [
+    "Enterprise projects",
+    "Complex web applications",
+    "Anything needing a 24/7 SLA",
+    "Clients shopping purely on price"
+  ],
+  "website_builds": [
+    {
+      "name": "Starter",
+      "price": "RM1,600",
+      "type": "one-time",
+      "delivery": "~2 weeks",
+      "includes": [
+        "Up to 3 pages (Home, About, Contact)",
+        "Custom design (not a template), mobile-first, fast",
+        "On-page SEO basics (titles, meta, schema)",
+        "Contact form + WhatsApp click-to-chat",
+        "Domain name + hosting free for the first year",
+        "Google Analytics + Search Console setup",
+        "1 revision round"
+      ]
+    },
+    {
+      "name": "Business",
+      "price": "RM3,800",
+      "type": "one-time",
+      "popular": true,
+      "delivery": "~3–4 weeks",
+      "includes": [
+        "Up to 8 pages incl. services + blog/news",
+        "Copy polish (we tighten your text)",
+        "Full on-page SEO + Google Business Profile optimisation",
+        "Local SEO foundation (NAP, sitemap, schema)",
+        "Photo optimisation, gallery, testimonials",
+        "Booking / enquiry integrations",
+        "3 revision rounds"
+      ]
+    },
+    {
+      "name": "Pro / Commerce",
+      "price": "from RM7,500",
+      "type": "one-time",
+      "delivery": "~5–8 weeks (quoted after discovery)",
+      "includes": [
+        "10+ pages, e-commerce or booking system",
+        "Advanced integrations (payments, CRM, email marketing)",
+        "WebGL / 3D / animation",
+        "Copywriting or content production",
+        "Multi-language option",
+        "Unlimited revisions within scope"
+      ]
+    }
+  ],
+  "care_plans": [
+    {
+      "name": "Essential",
+      "price": "RM99/mo",
+      "includes": [
+        "Managed hosting + domain + SSL",
+        "Daily backups + uptime monitoring",
+        "Security / malware / firewall",
+        "Core & plugin updates",
+        "1 small content edit per month",
+        "Support within 3 business days"
+      ]
+    },
+    {
+      "name": "Growth",
+      "price": "RM249/mo",
+      "popular": true,
+      "includes": [
+        "Everything in Essential",
+        "Fair-use content edits",
+        "Monthly performance report",
+        "Google Business Profile posts",
+        "Local SEO tasks",
+        "Support within 1 business day",
+        "5% discount on new work"
+      ]
+    },
+    {
+      "name": "Pro",
+      "price": "RM499/mo",
+      "includes": [
+        "Everything in Growth",
+        "Unlimited edits (fair use)",
+        "1 SEO article per month",
+        "Ads management (ad spend separate)",
+        "Quarterly strategy call",
+        "Priority support within 4 hours",
+        "10% discount on new work"
+      ]
+    }
+  ],
+  "growth_retainers": [
+    { "name": "SEO Growth", "price": "RM750/mo", "includes": "2 articles, local SEO, GBP, technical SEO, monthly report" },
+    { "name": "Local Ads", "price": "RM500/mo + ad spend", "includes": "Google/Meta ad management, landing page, monthly report" },
+    { "name": "Full Marketing", "price": "RM1,200–1,500/mo", "includes": "SEO + ads + content + email" }
+  ],
+  "addons": [
+    "Logo / brand kit RM800–2,500",
+    "Extra pages RM250/page",
+    "Copywriting RM150/page",
+    "Rush delivery +30%",
+    "Migration from old host RM300"
+  ],
+  "billing_rules": [
+    "Website builds: 50% deposit to start, balance on launch",
+    "Care Plans billed monthly, or annually with 2 months free",
+    "Ad spend, premium domains and third-party licences are pass-through, never included"
+  ],
+  "process": [
+    "1. Free quote — tell us your business and goal; fixed price reply within 1 working day",
+    "2. Discovery — a short call, then we recommend the right build and Care Plan",
+    "3. Design & build — 50% deposit; you see the design early, we refine, then launch",
+    "4. Handover & care — training, site goes live, Care Plan keeps it secure and updated"
+  ],
+  "proof": {
+    "live_sites": [
+      { "name": "Danis Aquaculture", "url": "https://www.danisaquaculture.my/", "type": "Business" },
+      { "name": "Sabah Buskers", "url": "https://sabahbuskers.my/", "type": "Community" },
+      { "name": "ZZ Beauty", "url": "https://www.zzbeauty.my/", "type": "Booking" },
+      { "name": "ProArt Solutions", "url": "https://www.proartsolutions.my/", "type": "Business" },
+      { "name": "Buskers Marketplace", "url": "https://marketplace.sabahbuskers.my/", "type": "Marketplace" },
+      { "name": "Buskers Apps", "url": "https://apps.sabahbuskers.my/", "type": "Web app" }
+    ]
+  },
+  "faq": [
+    { "q": "How much does a website cost?", "a": "Fixed prices: Starter RM1,600, Business RM3,800, Pro from RM7,500 — including domain and first-year hosting. You know the number before we start." },
+    { "q": "How long does it take?", "a": "About 2 weeks for Starter, 3–4 weeks for Business, and 5–8 weeks for Pro/Commerce." },
+    { "q": "Do I need a Care Plan?", "a": "It is optional but recommended. A Care Plan covers hosting, security, backups, updates and support from RM99/month, so your site stays fast, safe and found." },
+    { "q": "Do you work outside Sabah?", "a": "Yes. We are based in Kota Kinabalu and work with clients across Malaysia and remote/English-speaking clients." },
+    { "q": "Who owns the website?", "a": "You do. Fixed scope, fixed price, and the client owns everything." },
+    { "q": "How do I get started?", "a": "Send an enquiry, WhatsApp 013-869 9933, or email sales@prostudio.my. We reply within one working day." }
+  ]
+}
