@@ -240,7 +240,15 @@
     'form.fillFields': 'Sila isi ruangan yang ditandakan.',
     'form.sending': 'Sedang menghantar…',
     'form.sent': 'Terima kasih — pertanyaan anda diterima. Kami balas dalam satu hari bekerja.',
-    'form.contactUnreachable': 'Kami tidak dapat menghubungi pelayan. Sila e-mel sales@prostudio.my atau WhatsApp 013-869 9933.'
+    'form.contactUnreachable': 'Kami tidak dapat menghubungi pelayan. Sila e-mel sales@prostudio.my atau WhatsApp 013-869 9933.',
+
+    'deposit.emailPrompt': 'Masukkan e-mel anda untuk memulakan deposit:',
+    'deposit.processing': 'Memproses…',
+    'deposit.failed': 'Tidak boleh memulakan checkout. Sila cuba lagi atau hubungi kami.',
+    'deposit.success': 'Deposit diterima — terima kasih! Kami akan hubungi anda dalam satu hari bekerja untuk memulakan projek.',
+    'deposit.cancelled': 'Tiada masalah — checkout dibatalkan. Beritahu kami jika ada soalan.',
+
+    'ct.map': 'Lihat di Google Maps'
   };
 
   var EN_META = {

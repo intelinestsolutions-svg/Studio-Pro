@@ -16,12 +16,31 @@ import { readFile, stat, mkdir, appendFile } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const DATA_DIR = join(ROOT, 'data');
 const SUBSCRIBERS = join(DATA_DIR, 'subscribers.csv');
 const ENQUIRIES = join(DATA_DIR, 'enquiries.csv');
 const PORT = Number(process.env.PORT) || 8080;
+
+/* ---- Stripe config (env vars) ---- */
+const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY || '';
+const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET || '';
+const SITE_URL = process.env.SITE_URL || 'https://prostudio.my';
+
+// Tier → 50% deposit in sen (MYR)
+const DEPOSIT_AMOUNTS = {
+  starter: 80000,   // RM1,600 → RM800
+  business: 190000, // RM3,800 → RM1,900
+  pro: 375000       // RM7,500 → RM3,750
+};
+
+const TIER_LABELS = {
+  starter: 'Starter',
+  business: 'Business',
+  pro: 'Pro / Commerce'
+};
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -178,6 +197,108 @@ async function handleContact(req, res) {
   }
 }
 
+/* ---------------- Stripe helpers ---------------- */
+async function stripeFetch(path, options = {}) {
+  if (!STRIPE_SECRET_KEY) throw new Error('STRIPE_SECRET_KEY not configured');
+  const res = await fetch(`https://api.stripe.com/v1${path}`, {
+    ...options,
+    headers: {
+      'Authorization': `Bearer ${STRIPE_SECRET_KEY}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'Stripe-Version': '2024-06-20',
+      ...(options.headers || {})
+    }
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error?.message || `Stripe ${res.status}`);
+  return data;
+}
+
+function verifyStripeSignature(payload, signature) {
+  if (!STRIPE_WEBHOOK_SECRET) return false;
+  const elements = signature.split(',').map(s => s.trim());
+  const timestamp = elements.find(e => e.startsWith('t='))?.slice(2);
+  const v1 = elements.find(e => e.startsWith('v1='))?.slice(3);
+  if (!timestamp || !v1) return false;
+  const signedPayload = `${timestamp}.${payload}`;
+  const expected = crypto.createHmac('sha256', STRIPE_WEBHOOK_SECRET).update(signedPayload).digest('hex');
+  return crypto.timingSafeEqual(Buffer.from(v1), Buffer.from(expected));
+}
+
+/* ---------------- Stripe API endpoints ---------------- */
+async function handleCreateDeposit(req, res) {
+  let body;
+  try {
+    body = await readJSON(req);
+  } catch {
+    return json(res, 400, { error: 'Invalid request.' });
+  }
+
+  const tier = String(body.tier || '').toLowerCase();
+  const email = String(body.email || '').trim().slice(0, 200);
+
+  if (!DEPOSIT_AMOUNTS[tier]) return json(res, 400, { error: 'Invalid tier.' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(res, 400, { error: 'Invalid email.' });
+
+  try {
+    const session = await stripeFetch('/checkout/sessions', {
+      method: 'POST',
+      body: new URLSearchParams({
+        'mode': 'payment',
+        'payment_method_types[]': 'card',
+        'payment_method_types[]': 'fpx',
+        'customer_email': email,
+        'line_items[0][price_data][currency]': 'myr',
+        'line_items[0][price_data][unit_amount]': DEPOSIT_AMOUNTS[tier],
+        'line_items[0][price_data][product_data][name]': `Studio Pro ${TIER_LABELS[tier]} — 50% deposit`,
+        'line_items[0][quantity]': '1',
+        'success_url': `${SITE_URL}/#contact?deposit=success&session_id={CHECKOUT_SESSION_ID}`,
+        'cancel_url': `${SITE_URL}/#contact?deposit=cancelled`,
+        'metadata[tier]': tier,
+        'metadata[source]': 'website'
+      })
+    });
+
+    return json(res, 200, { url: session.url, sessionId: session.id });
+  } catch (err) {
+    console.error('[create-deposit] failed:', err);
+    return json(res, 500, { error: 'Could not create payment session. Please try again.' });
+  }
+}
+
+async function handleStripeWebhook(req, res) {
+  const signature = req.headers['stripe-signature'];
+  let payload = '';
+  await new Promise((resolve, reject) => {
+    req.on('data', c => { payload += c; });
+    req.on('end', resolve);
+    req.on('error', reject);
+  });
+
+  if (!verifyStripeSignature(payload, signature)) {
+    console.warn('[stripe-webhook] Invalid signature');
+    return json(res, 400, { error: 'Invalid signature' });
+  }
+
+  let event;
+  try {
+    event = JSON.parse(payload);
+  } catch {
+    return json(res, 400, { error: 'Invalid JSON' });
+  }
+
+  if (event.type === 'checkout.session.completed') {
+    const session = event.data.object;
+    const tier = session.metadata?.tier;
+    const email = session.customer_details?.email || session.customer_email;
+    const amount = session.amount_total;
+    console.log(`[deposit-paid] tier=${tier} email=${email} amount=${amount} session=${session.id}`);
+    // TODO: append to a deposits.csv, trigger notification, etc.
+  }
+
+  return json(res, 200, { received: true });
+}
+
 /* ---------------- Static files ---------------- */
 async function serveStatic(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
@@ -216,6 +337,8 @@ const server = createServer(async (req, res) => {
 
   if (req.method === 'POST' && url.pathname === '/api/subscribe') return handleSubscribe(req, res);
   if (req.method === 'POST' && url.pathname === '/api/contact') return handleContact(req, res);
+  if (req.method === 'POST' && url.pathname === '/api/create-deposit') return handleCreateDeposit(req, res);
+  if (req.method === 'POST' && url.pathname === '/api/stripe-webhook') return handleStripeWebhook(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Method not allowed' });
 
   return serveStatic(req, res, url.pathname);
