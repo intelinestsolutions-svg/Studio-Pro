@@ -27,8 +27,10 @@
   "email": "sales@prostudio.my",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "F-8-1, Block F, Cyber City Apartment 2",
     "addressLocality": "Kota Kinabalu",
     "addressRegion": "Sabah",
+    "postalCode": "66200",
     "addressCountry": "MY"
   },
   "geo": {
@@ -37,9 +39,16 @@
     "longitude": "116.0735"
   },
   "areaServed": {
-    "@type": "GeoCircle",
-    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": "5.9804", "longitude": "116.0735" },
-    "geoRadius": "50000"
+    "@type": "AdministrativeArea",
+    "name": "Sabah",
+    "containedInPlace": {
+      "@type": "Country",
+      "name": "Malaysia"
+    }
+  },
+  "serviceArea": {
+    "@type": "AdministrativeArea",
+    "name": "Sabah"
   },
   "priceRange": "RM1,600 - RM7,500",
   "currenciesAccepted": "MYR",
