@@ -15,6 +15,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebDesignCompany",
+  "name": "Studio Pro",
+  "url": "https://prostudio.my",
+  "logo": "https://prostudio.my/assets/studio-pro-logo.png",
+  "telephone": "+60-13-869-9933",
+  "email": "sales@prostudio.my",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kota Kinabalu",
+    "addressRegion": "Sabah",
+    "addressCountry": "MY"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "5.9804",
+    "longitude": "116.0735"
+  },
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": "5.9804", "longitude": "116.0735" },
+    "geoRadius": "50000"
+  },
+  "priceRange": "RM1,600 - RM7,500",
+  "currenciesAccepted": "MYR",
+  "paymentAccepted": "Cash, Credit Card, Bank Transfer, Online Banking",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "09:00", "closes": "18:00"
+  }],
+  "sameAs": [
+    "https://wa.me/60138699933",
+    "https://www.facebook.com/studiopro.my"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Website Design Packages",
+    "itemListElement": [
+      { "@type": "Offer", "name": "Starter", "price": "1600", "priceCurrency": "MYR", "description": "Up to 3 pages, custom design, on-page SEO, domain+hosting free 1 year" },
+      { "@type": "Offer", "name": "Business", "price": "3800", "priceCurrency": "MYR", "description": "Up to 8 pages, full on-page SEO, Google Business Profile setup, local SEO, 3 revisions" },
+      { "@type": "Offer", "name": "Pro / Commerce", "price": "7500", "priceCurrency": "MYR", "description": "10+ pages, e-commerce/booking, advanced integrations, unlimited revisions" }
+    ]
+  }
+}
+</script>
 </head>
 <body id="top">
 
@@ -72,6 +121,19 @@
           <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="hero.p2">Fixed price, agreed up front</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="hero.p3">A local team you can actually call</span></li>
         </ul>
+
+        <!-- Trust bar -->
+        <div class="trust-bar" aria-label="Trusted by local businesses">
+          <span class="trust-label" data-i18n="trust.label">Trusted by local businesses</span>
+          <div class="trust-logos" aria-hidden="true">
+            <span class="trust-logo" title="Danis Aquaculture">Danis Aquaculture</span>
+            <span class="trust-logo" title="Sabah Buskers">Sabah Buskers</span>
+            <span class="trust-logo" title="ZZ Beauty">ZZ Beauty</span>
+            <span class="trust-logo" title="ProArt Solutions">ProArt Solutions</span>
+            <span class="trust-logo" title="Buskers Marketplace">Buskers Marketplace</span>
+            <span class="trust-logo" title="Buskers Apps">Buskers Apps</span>
+          </div>
+        </div>
       </div>
 
       <!-- Product-style visual -->
@@ -110,20 +172,6 @@
         <div class="float-card float-rank">
           <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           <span><strong data-i18n="hero.float2a">Ranked #1</strong><br /><span data-i18n="hero.float2b">web design KK</span></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="trust-bar">
-        <span class="trust-label" data-i18n="trust.label">Trusted by local businesses</span>
-        <div class="trust-logos">
-          <span>Danis Aquaculture</span>
-          <span>Sabah Buskers</span>
-          <span>ZZ Beauty</span>
-          <span>ProArt Solutions</span>
-          <span>Buskers Marketplace</span>
-          <span>Buskers Apps</span>
         </div>
       </div>
     </div>
@@ -189,7 +237,7 @@
             <li data-i18n="sv.t1.l6">Analytics &amp; Search Console setup</li>
             <li data-i18n="sv.t1.l7">1 revision round</li>
           </ul>
-          <button type="button" class="btn btn-outline btn-block deposit-btn" data-tier="starter" data-i18n="sv.t1.btn">Start with Starter</button>
+          <a href="#contact" class="btn btn-outline btn-block" data-i18n="sv.t1.btn">Start with Starter</a>
         </article>
 
         <article class="tier tier-featured">
@@ -210,7 +258,7 @@
             <li data-i18n="sv.t2.l7">Booking / enquiry integrations</li>
             <li data-i18n="sv.t2.l8">3 revision rounds</li>
           </ul>
-          <button type="button" class="btn btn-primary btn-block deposit-btn" data-tier="business" data-i18n="sv.t2.btn">Start with Business</button>
+          <a href="#contact" class="btn btn-primary btn-block" data-i18n="sv.t2.btn">Start with Business</a>
         </article>
 
         <article class="tier">
@@ -229,7 +277,7 @@
             <li data-i18n="sv.t3.l6">Multi-language option</li>
             <li data-i18n="sv.t3.l7">Unlimited revisions within scope</li>
           </ul>
-          <button type="button" class="btn btn-outline btn-block deposit-btn" data-tier="pro" data-i18n="sv.t3.btn">Talk about Pro</button>
+          <a href="#contact" class="btn btn-outline btn-block" data-i18n="sv.t3.btn">Talk about Pro</a>
         </article>
       </div>
 
@@ -534,6 +582,51 @@
     </div>
   </section>
 
+  <!-- ======================= FAQ ======================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow" data-i18n="faq.eyebrow">Common questions</p>
+        <h2 data-i18n="faq.title">Everything you need to know</h2>
+        <p class="section-sub" data-i18n="faq.sub">Straight answers. No jargon. If yours isn't here, <a href="#contact">ask us directly</a>.</p>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary data-i18n="faq.q1">How long does a website take?</summary>
+          <div class="faq-answer" data-i18n="faq.a1">Starter: ~2 weeks. Business: ~3–4 weeks. Pro/Commerce: ~5–8 weeks. We agree a timeline in writing before we start.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q2">What does "fixed price" really mean?</summary>
+          <div class="faq-answer" data-i18n="faq.a2">The price we quote is the price you pay. No hourly rates, no surprise invoices. If scope changes, we agree a change order first.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q3">Is SEO included?</summary>
+          <div class="faq-answer" data-i18n="faq.a3">Yes. Every tier includes on-page SEO (titles, meta, schema, sitemap). Business and Pro add local SEO (Google Business Profile, NAP, local schema).</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q4">What about hosting and domain after year one?</summary>
+          <div class="faq-answer" data-i18n="faq.a4">Year one is free. After that, stay on a Care Plan (from RM99/mo) and hosting+domain stays included. Or renew at standard rates — your choice, no lock-in.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q5">How many revisions do I get?</summary>
+          <div class="faq-answer" data-i18n="faq.a5">Starter: 1 round. Business: 3 rounds. Pro: unlimited within scope. We show you designs early so revisions are focused, not endless.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q6">Do you write the content?</summary>
+          <div class="faq-answer" data-i18n="faq.a6">Business tier includes copy polish (we tighten your text). Pro adds full copywriting/content production. Starter: you provide the text, we guide you on structure.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q7">What if something breaks after launch?</summary>
+          <div class="faq-answer" data-i18n="faq.a7">On a Care Plan, we fix it. Essential: within 3 working days. Growth: 1 day. Pro: 4 hours. No plan? We'll quote a one-off fix.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.q8">Who owns the website?</summary>
+          <div class="faq-answer" data-i18n="faq.a8">You do. 100%. Code, design, content, domain — all yours. We hand over everything on launch. No lock-in, no proprietary CMS.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================= NEWSLETTER ======================= -->
   <section class="section newsletter" id="newsletter">
     <div class="container">
@@ -603,12 +696,15 @@
           <li>
             <span class="contact-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/></svg></span>
             <span><strong data-i18n="ct.where">Where we are</strong><span class="contact-plain" data-i18n="ct.location">Kota Kinabalu, Sabah, Malaysia</span></span>
-            <a href="https://maps.app.goo.gl/9dGpX6sY7zK2" target="_blank" rel="noopener" class="contact-map-link" aria-label="Open Studio Pro location in Google Maps">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
-              <span data-i18n="ct.map">View on Google Maps</span>
-            </a>
           </li>
         </ul>
+
+        <!-- WhatsApp CTA in contact section -->
+        <a href="https://wa.me/60138699933?text=Hi%20Studio%20Pro%2C%20I%27d%20like%20to%20discuss%20a%20website%20project."
+           target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.5 2.5a10 10 0 0 1 3.5 3.5l-2.8 9.4a1 1 0 0 1-.7.7H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h8.6l9.4-2.8a10 10 0 0 1 0 14l-9.4 2.8a10 10 0 0 1-.7-.7V5.6a1 1 0 0 1 .7-.7h9a1 1 0 0 1 1 1v8.6l2.8 9.4a10 10 0 0 1-3.5 3.5 10 10 0 0 1-14.2-14.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="ct.whatsapp">Chat on WhatsApp</span>
+        </a>
       </div>
 
       <form class="contact-form" id="contactForm" novalidate>
@@ -635,6 +731,11 @@
       </form>
     </div>
   </section>
+
+  <!-- Sticky CTA (shows on scroll) -->
+  <div class="sticky-cta" id="stickyCta" hidden aria-hidden="true">
+    <a href="#contact" class="btn btn-primary" data-i18n="ct.cta">Get a free quote</a>
+  </div>
 
 </main>
 
