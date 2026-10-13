@@ -21,7 +21,7 @@
     'nav.cta': 'Dapatkan sebut harga',
 
     'hero.eyebrow': 'Studio reka bentuk web · Kota Kinabalu, Sabah',
-    'hero.title': 'Laman web yang kelihatan profesional — dan benar-benar mendatangkan pertanyaan.',
+    'hero.title': 'Laman web yang kelihatan profesional — dan benar-benar menghasilkan pertanyaan.',
     'hero.lead': 'Studio Pro mereka bentuk dan mengekod laman web tersuai yang pantas untuk perniagaan di Sabah, kemudian memastikannya selamat, sentiasa dikemas kini dan menduduki kedudukan teratas dengan satu Pelan Penjagaan bulanan yang mudah.',
     'hero.cta1': 'Sebut harga percuma',
     'hero.cta2': 'Lihat hasil kerja kami',
@@ -178,8 +178,8 @@
     'pr.s4t': 'Penyerahan &amp; penjagaan',
     'pr.s4d': 'Latihan, laman anda dilancarkan, dan Pelan Penjagaan memastikannya selamat, dikemas kini dan menduduki kedudukan teratas.',
 
-    'ts.eyebrow': 'Kata pelanggan',
-    'ts.title': 'Perniagaan tempatan, hasil sebenar',
+    'ts.eyebrow': 'Apa kata pelanggan',
+    'ts.title': 'Impak sebenar untuk perniagaan tempatan',
     'ts.q1': '“Laman kami akhirnya kelihatan seperti perniagaan yang kami jalankan. Ia dimuat dalam kira-kira satu saat dan kami menerima pertanyaan melalui borang setiap minggu.”',
     'ts.q2': '“Satu orang untuk dihubungi, harga tetap, dan seseorang yang menjawab apabila ada yang perlu diubah. Itu sangat bernilai.”',
     'ts.q3': '“Pelan Penjagaan bermakna saya tidak perlu memikirkan hosting, sandaran atau kemas kini lagi. Ia berjalan lancar.”',
@@ -242,13 +242,29 @@
     'form.sent': 'Terima kasih — pertanyaan anda diterima. Kami balas dalam satu hari bekerja.',
     'form.contactUnreachable': 'Kami tidak dapat menghubungi pelayan. Sila e-mel sales@prostudio.my atau WhatsApp 013-869 9933.',
 
-    'deposit.emailPrompt': 'Masukkan e-mel anda untuk memulakan deposit:',
-    'deposit.processing': 'Memproses…',
-    'deposit.failed': 'Tidak boleh memulakan checkout. Sila cuba lagi atau hubungi kami.',
-    'deposit.success': 'Deposit diterima — terima kasih! Kami akan hubungi anda dalam satu hari bekerja untuk memulakan projek.',
-    'deposit.cancelled': 'Tiada masalah — checkout dibatalkan. Beritahu kami jika ada soalan.',
+    'ct.map': 'Lihat di Google Maps',
+    'ct.whatsapp': 'Sembang di WhatsApp',
+    'ct.cta': 'Dapatkan sebut harga percuma',
 
-    'ct.map': 'Lihat di Google Maps'
+    'faq.eyebrow': 'Soalan lazim',
+    'faq.title': 'Semua yang anda perlu tahu',
+    'faq.sub': 'Jawapan terus. Tiada jargon. Jika soalan anda tidak ada di sini, <a href="#contact">tanya kami terus</a>.',
+    'faq.q1': 'Berapa lama masa yang diperlukan untuk laman web?',
+    'faq.a1': 'Starter: ~2 minggu. Business: ~3–4 minggu. Pro/Commerce: ~5–8 minggu. Kami setujui garis masa secara bertulis sebelum mula.',
+    'faq.q2': 'Apa maksud "harga tetap" sebenarnya?',
+    'faq.a2': 'Harga yang kami kutip adalah harga yang anda bayar. Tiada kadar jam, tiada invois kejutan. Jika skop berubah, kami setujui pesanan ubahsuaian terlebih dahulu.',
+    'faq.q3': 'Adakah SEO termasuk?',
+    'faq.a3': 'Ya. Setiap tier termasuk SEO dalam halaman (tajuk, meta, schema, sitemap). Business dan Pro menambah SEO tempatan (Google Business Profile, NAP, schema tempatan).',
+    'faq.q4': 'Bagaimana dengan hosting dan domain selepas tahun pertama?',
+    'faq.a4': 'Tahun pertama percuma. Selepas itu, kekal pada Pelan Penjagaan (dari RM99/bln) dan hosting+domain kekal terhasil. Atau perbaharui pada kadar standard — pilihan anda, tanpa ikatan.',
+    'faq.q5': 'Berapa pusingan semakan yang dibenarkan?',
+    'faq.a5': 'Starter: 1 pusingan. Business: 3 pusingan. Pro: tidak terhad dalam skop. Kami tunjuk reka bentuk awal supaya semakan berfokus, bukan tidak berujung.',
+    'faq.q6': 'Adakah kami menulis kandungan?',
+    'faq.a6': 'Tier Business termasuk pengemasan salinan (kami kemaskan teks anda). Pro menambah penulisan salinan/penghasilan kandungan penuh. Starter: anda sediakan teks, kami pandu struktur.',
+    'faq.q7': 'Apa jadi jika ada yang rosak selepas pelancaran?',
+    'faq.a7': 'Pada Pelan Penjagaan, kami betulkan. Essential: dalam 3 hari bekerja. Growth: 1 hari. Pro: 4 jam. Tiada pelan? Kami kutip baikan sekali.',
+    'faq.q8': 'Siapa pemilik laman web?',
+    'faq.a8': 'Anda. 100%. Kod, reka bentuk, kandungan, domain — semua milik anda. Kami serahkan semua pada pelancaran. Tiada ikatan, tiada CMS proprietary.',
   };
 
   var EN_META = {

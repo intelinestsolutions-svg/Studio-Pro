@@ -265,57 +265,40 @@
     });
   }
 
-  /* ---------- Deposit buttons (Stripe Checkout) ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('.deposit-btn'), function (btn) {
-    btn.addEventListener('click', function () {
-      var tier = btn.getAttribute('data-tier');
-      // Get email from contact form if filled, otherwise prompt
-      var email = document.getElementById('cEmail')?.value?.trim() ||
-                  document.getElementById('subEmail')?.value?.trim() ||
-                  '';
-
-      if (!email) {
-        email = prompt(T('deposit.emailPrompt', 'Enter your email to start the deposit:'));
-        if (!email) return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        alert(T('form.emailInvalid', 'Please enter a valid email address.'));
-        return;
-      }
-
-      btn.disabled = true;
-      var originalText = btn.textContent;
-      btn.textContent = T('deposit.processing', 'Processing…');
-
-      postJSON('/api/create-deposit', { tier: tier, email: email })
-        .then(function (res) {
-          if (res.url) {
-            window.location.href = res.url;
-          } else {
-            throw new Error('No checkout URL');
-          }
-        })
-        .catch(function () {
-          btn.disabled = false;
-          btn.textContent = originalText;
-          alert(T('deposit.failed', 'Could not start checkout. Please try again or contact us.'));
-        });
-    });
-  });
-
-  /* ---------- Handle deposit success/cancel from URL ---------- */
+  /* ---------- Sticky CTA on scroll ---------- */
   (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('deposit') === 'success') {
-      var msg = T('deposit.success', 'Deposit received — thank you! We\'ll be in touch within one working day to kick off your project.');
-      var contactMsg = document.getElementById('contactMsg');
-      if (contactMsg) { contactMsg.textContent = msg; contactMsg.className = 'form-msg success'; }
-      history.replaceState(null, '', '#contact');
-    } else if (params.get('deposit') === 'cancelled') {
-      var msg = T('deposit.cancelled', 'No problem — checkout was cancelled. Let us know if you have any questions.');
-      var contactMsg = document.getElementById('contactMsg');
-      if (contactMsg) { contactMsg.textContent = msg; contactMsg.className = 'form-msg'; }
-      history.replaceState(null, '', '#contact');
-    }
+    var sticky = document.getElementById('stickyCta');
+    if (!sticky) return;
+    var contactSection = document.getElementById('contact');
+    if (!contactSection) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        sticky.hidden = entry.isIntersecting;
+        sticky.setAttribute('aria-hidden', entry.isIntersecting ? 'true' : 'false');
+      });
+    }, { rootMargin: '0px 0px -120px 0px', threshold: 0 });
+
+    observer.observe(contactSection);
+  })();
+
+  /* ---------- WhatsApp float animation ---------- */
+  (function () {
+    var wpp = document.querySelector('.whatsapp-float');
+    if (!wpp) return;
+    var contactSection = document.getElementById('contact');
+    if (!contactSection) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        // Only hide when contact section is mostly visible (top in viewport)
+        var rect = entry.target.getBoundingClientRect();
+        var mostlyVisible = rect.top <= window.innerHeight * 0.3 && rect.bottom >= 0;
+        wpp.style.opacity = mostlyVisible ? '0' : '1';
+        wpp.style.pointerEvents = mostlyVisible ? 'none' : 'auto';
+      });
+    }, { rootMargin: '0px', threshold: 0 });
+
+    observer.observe(contactSection);
   })();
 })();
