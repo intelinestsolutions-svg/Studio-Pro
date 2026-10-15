@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# Deploy exclusions — files that are NOT part of the published website.
+# ---------------------------------------------------------------------------
+# Use with rsync:
+#   rsync -av --exclude-from=.deployignore ./ user@host:~/public_html/
+# or any uploader that supports an ignore list. Never upload these to the
+# public web root.
+
+# Internal docs — owner's guidance + pricing strategy
+docs/
+README.md
+
+# AI knowledge base — belongs to ai.prostudio.my, not this site
+knowledge.json
+
+# Server / tooling — only needed if you run the Node API on the host
+server.mjs
+package.json
+package-lock.json
+
+# Runtime data — personal data, must never be public
+data/
+
+# Repo plumbing
+.git/
+.gitignore
+.deployignore
+.vercelignore
+
+# NOTE: .htaccess is intentionally NOT excluded — the server needs it for the
+# 404 page, gzip, caching and security headers.

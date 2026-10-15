@@ -266,6 +266,34 @@ async function handleContact(req, res) {
 }
 
 /* ---------------- Static files ---------------- */
+
+/*
+ * Files that belong to the project, not the public website.
+ * These are for the owner's own use — pricing logic, README, the AI knowledge
+ * base, server code and the newsletter/enquiry data.
+ * They are never served over HTTP.
+ */
+const INTERNAL_EXT_RE  = /\.(md|markdown|mjs|json|ya?ml|toml|log|env|csv)$/i;
+const INTERNAL_NAME_RE = /^(readme|license|changelog|package(-lock)?\.json)$/i;
+
+function isInternalPath(rel) {
+  const parts = rel.split('/').filter(Boolean);
+  if (parts.some((p) => p.startsWith('.'))) return true;  // dotfiles & dot-dirs (.git/, .htaccess, .gitignore)
+  if (parts[0] === 'data' || parts[0] === 'docs') return true;  // subscription data / internal docs
+  const last = parts[parts.length - 1] || '';
+  return INTERNAL_EXT_RE.test(last) || INTERNAL_NAME_RE.test(last);
+}
+
+async function send404(res) {
+  try {
+    const notFound = await readFile(join(ROOT, '404.html'));
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(notFound);
+  } catch {
+    json(res, 404, { error: 'Not found' });
+  }
+}
+
 async function serveStatic(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
   if (rel === '/' || rel === '') rel = '/index.html';
@@ -275,6 +303,9 @@ async function serveStatic(req, res, pathname) {
   if (!target.startsWith(ROOT + sep) && target !== ROOT) {
     return json(res, 403, { error: 'Forbidden' });
   }
+
+  // Never expose project / internal files as part of the website.
+  if (isInternalPath(rel)) return send404(res);
 
   let filePath = target;
   try {
@@ -287,14 +318,7 @@ async function serveStatic(req, res, pathname) {
     res.writeHead(200, { 'Content-Type': type, 'Content-Length': info.size });
     createReadStream(filePath).pipe(res);
   } catch {
-    // Friendly 404.
-    try {
-      const notFound = await readFile(join(ROOT, '404.html'));
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(notFound);
-    } catch {
-      json(res, 404, { error: 'Not found' });
-    }
+    return send404(res);
   }
 }
 

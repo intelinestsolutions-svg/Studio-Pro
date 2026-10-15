@@ -1,5 +1,12 @@
 User-agent: *
 Allow: /
+
+# Internal project files — not part of the website
 Disallow: /data/
+Disallow: /docs/
+Disallow: /*.md
+Disallow: /README.md
+Disallow: /knowledge.json
+Disallow: /server.mjs
 
 Sitemap: https://prostudio.my/sitemap.xml

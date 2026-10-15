@@ -2,7 +2,7 @@
   "studio": {
     "name": "Studio Pro",
     "domain": "prostudio.my",
-    "tagline": "Crafting professional websites that work.",
+    "tagline": "We build professional websites that help your business grow.",
     "location": "Kota Kinabalu, Sabah, Malaysia",
     "phone": "013-869 9933",
     "whatsapp": "+60138699933",
@@ -13,7 +13,7 @@
       "instagram": "https://www.instagram.com/prostudio.my"
     }
   },
-  "positioning": "Studio Pro builds Kota Kinabalu businesses a fast, custom website — and keeps it secure, updated and ranking with a simple monthly Care Plan. One builder, one fixed price, real support.",
+  "positioning": "Studio Pro builds fast, custom websites for Kota Kinabalu businesses — and keeps them secure, updated and easy to find on Google with a simple monthly Care Plan. One builder, one fixed price, real support.",
   "who_we_serve": [
     "Sabah / Kota Kinabalu small businesses (trades, clinics, restaurants, beauty, professional services, contractors, tour operators, niche retailers)",
     "Malaysia-wide SMEs who find us online",
@@ -69,7 +69,7 @@
         "WebGL / 3D / animation",
         "Copywriting or content production",
         "Multi-language option",
-        "Unlimited revisions within scope",
+        "Revisions until sign-off (within scope)",
         "Domain + hosting free for the first year"
       ]
     }
@@ -90,7 +90,7 @@
     {
       "name": "Growth",
       "price": "RM249/mo",
-      "popular": true,
+      "recommended": true,
       "includes": [
         "Everything in Essential",
         "Fair-use content edits",
@@ -106,7 +106,7 @@
       "price": "RM499/mo",
       "includes": [
         "Everything in Growth",
-        "Unlimited edits (fair use)",
+        "Edits as needed (fair use)",
         "1 SEO article per month",
         "Ads management (ad spend separate)",
         "Quarterly strategy call",
@@ -136,7 +136,7 @@
     "1. Free quote — tell us your business and goal; fixed price reply within 1 working day",
     "2. Discovery — a short call, then we recommend the right build and Care Plan",
     "3. Design & build — 50% deposit; you see the design early, we refine, then launch",
-    "4. Handover & care — training, site goes live, Care Plan keeps it secure, updated and ranking"
+    "4. Handover & care — training, site goes live, Care Plan keeps it secure, updated and easy to find on Google"
   ],
   "proof": {
     "live_sites": [
@@ -153,9 +153,136 @@
     { "q": "What does \"fixed price\" really mean?", "a": "The price we quote is the price you pay. No hourly rates, no surprise invoices. If scope changes, we agree a change order first." },
     { "q": "Is SEO included?", "a": "Yes. Every tier includes on-page SEO (titles, meta, schema, sitemap). Business and Pro add local SEO (Google Business Profile, NAP, local schema)." },
     { "q": "What about hosting and domain after year one?", "a": "Year one is free. After that, stay on a Care Plan (from RM99/mo) and hosting+domain stays included. Or renew at standard rates — your choice, no lock-in." },
-    { "q": "How many revisions do I get?", "a": "Starter: 1 round. Business: 3 rounds. Pro: unlimited within scope. We show you designs early so revisions are focused, not endless." },
+    { "q": "How many revisions do I get?", "a": "Starter: 1 round. Business: 3 rounds. Pro: revisions until sign-off (within scope). We show you designs early so revisions are focused, not endless." },
     { "q": "Do you write the content?", "a": "Business tier includes copy polish (we tighten your text). Pro adds full copywriting/content production. Starter: you provide the text, we guide you on structure." },
-    { "q": "What if something breaks after launch?", "a": "On a Care Plan, we fix it. Essential: within 3 business days. Growth: 1 day. Pro: 4 hours. No plan? We'll quote a one-off fix." },
+    { "q": "What if something breaks after launch?", "a": "On a Care Plan, we fix it. Essential: within 3 business days. Growth: 1 business day. Pro: 4 hours. No plan? We'll quote a one-off fix." },
     { "q": "Who owns the website?", "a": "You do. 100%. Code, design, content, domain — all yours. We hand over everything on launch. No lock-in, no proprietary CMS." }
-  ]
+  ],
+  "ms": {
+    "note": "Malay version for answering customers in Bahasa Melayu. Same facts, natural local wording.",
+    "studio": {
+      "tagline": "Kami membina laman web profesional yang membantu perniagaan anda berkembang.",
+      "hours": "Isnin hingga Jumaat, 9 pagi–6 petang (Waktu Malaysia, GMT+8); balas dalam 1 hari bekerja"
+    },
+    "positioning": "Studio Pro membina laman web tersuai yang pantas untuk perniagaan di Kota Kinabalu — dan memastikannya selamat, dikemas kini dan mudah ditemui dalam carian dengan satu Pelan Penjagaan bulanan yang mudah. Satu pembina, satu harga tetap, sokongan sebenar.",
+    "who_we_serve": [
+      "Perniagaan kecil di Sabah / Kota Kinabalu (perkhidmatan, klinik, restoran, kecantikan, perkhidmatan profesional, kontraktor, pengendali pelancongan, peruncit khusus)",
+      "PKS di seluruh Malaysia yang menemui kami dalam talian",
+      "Klien dari jauh / bahasa Inggeris yang perlukan laman pantas, tersuai dan dikod tangan"
+    ],
+    "website_builds": [
+      {
+        "name": "Starter",
+        "price": "RM1,600",
+        "delivery": "~2 minggu",
+        "includes": [
+          "Sehingga 3 halaman (Utama, Tentang, Hubungi)",
+          "Reka bentuk tersuai (bukan templat), mesra mudah alih, pantas",
+          "Asas SEO on-page (tajuk, meta, schema)",
+          "Borang hubungan + WhatsApp klik-untuk-sembang",
+          "Nama domain + hosting percuma untuk tahun pertama",
+          "Penyediaan Google Analytics + Search Console",
+          "1 pusingan semakan"
+        ]
+      },
+      {
+        "name": "Business",
+        "price": "RM3,800",
+        "delivery": "~3–4 minggu",
+        "includes": [
+          "Sehingga 8 halaman termasuk perkhidmatan + blog/berita",
+          "Pengemasan teks — kami kemaskan tulisan anda",
+          "SEO on-page penuh + pengoptimuman Google Business Profile",
+          "Asas SEO tempatan (NAP, sitemap, schema)",
+          "Pengoptimuman foto, galeri, testimoni",
+          "Integrasi tempahan / pertanyaan pelanggan",
+          "Domain + hosting percuma untuk tahun pertama",
+          "3 pusingan semakan"
+        ]
+      },
+      {
+        "name": "Pro / E-Dagang",
+        "price": "dari RM7,500",
+        "delivery": "~5–8 minggu (sebut harga selepas sesi penemuan)",
+        "includes": [
+          "10+ halaman, e-dagang atau sistem tempahan",
+          "Integrasi lanjutan (pembayaran, CRM, pemasaran e-mel)",
+          "WebGL / 3D / animasi",
+          "Copywriting atau penghasilan kandungan",
+          "Pilihan berbilang bahasa",
+          "Semakan sehingga diluluskan (dalam skop)",
+          "Domain + hosting percuma untuk tahun pertama"
+        ]
+      }
+    ],
+    "care_plans": [
+      {
+        "name": "Essential",
+        "price": "RM99/bln",
+        "includes": [
+          "Hosting terurus + domain + SSL",
+          "Sandaran harian + pemantauan uptime",
+          "Keselamatan / malware / firewall",
+          "Kemas kini teras & plugin",
+          "1 suntingan kandungan kecil sebulan",
+          "Sokongan dalam 3 hari bekerja"
+        ]
+      },
+      {
+        "name": "Growth",
+        "price": "RM249/bln",
+        "recommended": true,
+        "includes": [
+          "Semua dalam Essential",
+          "Suntingan kandungan (penggunaan wajar)",
+          "Laporan prestasi bulanan",
+          "Siaran Google Business Profile",
+          "Tugasan SEO tempatan",
+          "Sokongan dalam 1 hari bekerja",
+          "Diskaun 5% untuk kerja baharu"
+        ]
+      },
+      {
+        "name": "Pro",
+        "price": "RM499/bln",
+        "includes": [
+          "Semua dalam Growth",
+          "Suntingan mengikut keperluan (penggunaan wajar)",
+          "1 artikel SEO sebulan",
+          "Pengurusan iklan (belanja iklan berasingan)",
+          "Panggilan strategi setiap suku tahun",
+          "Sokongan diutamaan dalam 4 jam",
+          "Diskaun 10% untuk kerja baharu"
+        ]
+      }
+    ],
+    "addons": [
+      "Logo / kit jenama RM800–2,500",
+      "Halaman tambahan RM250/halaman",
+      "Copywriting RM150/halaman",
+      "Penghantaran segera +30%",
+      "Migrasi dari hos lama RM300"
+    ],
+    "billing_rules": [
+      "Pembinaan laman web: deposit 50% untuk mula, baki semasa pelancaran",
+      "Pelan Penjagaan dibil bulanan, atau tahunan dengan 2 bulan percuma",
+      "Belanja iklan, domain premium dan lesen pihak ketiga adalah caj luar — tidak pernah termasuk"
+    ],
+    "process": [
+      "1. Sebut harga percuma — beritahu kami tentang perniagaan dan matlamat anda; balasan harga tetap dalam 1 hari bekerja",
+      "2. Penemuan — panggilan ringkas, kemudian kami syorkan pakej dan Pelan Penjagaan yang sesuai",
+      "3. Reka bentuk & bina — deposit 50%; anda lihat reka bentuk awal, kami perhalusi, kemudian lancarkan",
+      "4. Penyerahan & penjagaan — latihan, laman dilancarkan, Pelan Penjagaan memastikannya selamat, dikemas kini dan mudah ditemui dalam carian"
+    ],
+    "faq": [
+      { "q": "Berapa lama masa yang diperlukan untuk laman web?", "a": "Starter: ~2 minggu. Business: ~3–4 minggu. Pro/E-Dagang: ~5–8 minggu. Kami setujui garis masa secara bertulis sebelum mula." },
+      { "q": "Apa maksud \"harga tetap\" sebenarnya?", "a": "Harga yang kami berikan adalah harga yang anda bayar. Tiada kadar jam, tiada invois mengejut. Jika skop berubah, kami setujui pesanan ubahsuaian terlebih dahulu." },
+      { "q": "Adakah SEO termasuk?", "a": "Ya. Setiap pakej termasuk SEO on-page (tajuk, meta, schema, sitemap). Business dan Pro tambah SEO tempatan (Google Business Profile, NAP, schema tempatan)." },
+      { "q": "Bagaimana dengan hosting dan domain selepas tahun pertama?", "a": "Tahun pertama percuma. Selepas itu, kekal pada Pelan Penjagaan (dari RM99/bln) dan hosting serta domain masih termasuk. Atau perbaharui pada kadar standard — pilihan anda, tanpa ikatan." },
+      { "q": "Berapa pusingan semakan yang dibenarkan?", "a": "Starter: 1 pusingan. Business: 3 pusingan. Pro: semakan sehingga diluluskan (dalam skop). Kami tunjuk reka bentuk awal supaya semakan berfokus, bukan berlarutan." },
+      { "q": "Adakah anda menulis kandungan?", "a": "Pakej Business termasuk pengemasan teks. Pro tambah penulisan kandungan penuh. Starter: anda sediakan teks, kami bantu susun strukturnya." },
+      { "q": "Apa jadi jika ada yang rosak selepas pelancaran?", "a": "Pada Pelan Penjagaan, kami betulkan. Essential: dalam 3 hari bekerja. Growth: 1 hari bekerja. Pro: 4 jam. Tiada pelan? Kami beri sebut harga untuk baikan tersebut." },
+      { "q": "Siapa pemilik laman web?", "a": "Anda. 100%. Kod, reka bentuk, kandungan, domain — semua milik anda. Kami serahkan semuanya semasa pelancaran. Tiada ikatan, tiada CMS proprietary." }
+    ]
+  }
 }

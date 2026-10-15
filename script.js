@@ -275,7 +275,6 @@
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         sticky.hidden = entry.isIntersecting;
-        sticky.setAttribute('aria-hidden', entry.isIntersecting ? 'true' : 'false');
       });
     }, { rootMargin: '0px 0px -120px 0px', threshold: 0 });
 

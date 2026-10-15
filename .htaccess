@@ -5,6 +5,18 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+# ---- Keep project / internal files out of the public website ----
+# Pricing logic, README, knowledge base, server code and the newsletter/enquiry
+# data are for the owner's use only — never public.
+<FilesMatch "(^\.|\.(md|markdown|mjs|json|ya?ml|toml|log|env|csv)$|^(README|LICENSE|CHANGELOG))">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/data(/|$)
+RedirectMatch 404 ^/docs(/|$)
+RedirectMatch 404 ^/\.git
+RedirectMatch 404 ^/\.gitignore
+RedirectMatch 404 ^/\.env
+
 # ---- Gzip / deflate ----
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/json image/svg+xml

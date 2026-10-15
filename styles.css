@@ -8,7 +8,7 @@
   --ink:       #0b1220;
   --text:      #333f4f;
   --muted:     #5a6a7a;
-  --faint:     #8a9aa8;
+  --faint:     #64748b;
   --line:      #e0e6ed;
   --line-2:    #cbd5e1;
   --bg:        #ffffff;
@@ -66,6 +66,8 @@ h1, h2, h3, h4 {
 p { margin: 0; }
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Inline links inside body copy must be distinguishable without relying on colour alone */
+.section-sub a, .prose a, .faq-answer a, .field-check label a, .newsletter-copy a, .notice a { text-decoration: underline; text-underline-offset: 2px; }
 img { max-width: 100%; display: block; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; }
@@ -435,7 +437,7 @@ button { font: inherit; }
 .work-tag {
   display: inline-block; font-family: var(--font-sans);
   font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
-  color: var(--accent); background: var(--accent-bg); padding: 5px 12px; border-radius: 999px;
+  color: var(--accent-deep); background: var(--accent-bg); padding: 5px 12px; border-radius: 999px;
 }
 
 /* ---------- Steps ---------- */
@@ -467,7 +469,7 @@ button { font: inherit; }
 .quote blockquote { margin: 0 0 22px; font-size: 1.02rem; line-height: 1.65; color: var(--ink); }
 .quote figcaption { margin-top: auto; font-size: .88rem; color: var(--muted); }
 .quote figcaption strong { display: block; color: var(--ink); font-weight: 600; }
-.quote figcaption span { font-size: .8rem; color: var(--faint); }
+.quote figcaption span { font-size: .8rem; color: var(--muted); }
 
 /* =========================================================
    NEWSLETTER
@@ -690,7 +692,7 @@ button { font: inherit; }
   box-shadow: var(--shadow-xs);
 }
 .contact-ic svg { width: 22px; height: 22px; }
-.contact-list strong { display: block; font-family: var(--font-sans); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); font-weight: 700; margin-bottom: 1px; }
+.contact-list strong { display: block; font-family: var(--font-sans); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin-bottom: 1px; }
 .contact-list a, .contact-plain { font-size: 1.06rem; color: var(--ink); font-weight: 500; }
 .contact-plain { display: inline-block; }
 .contact-form {
@@ -706,7 +708,7 @@ button { font: inherit; }
 .footer-brand p { margin-top: 16px; color: var(--muted); font-size: .93rem; }
 .footer-note { margin-top: 10px !important; font-family: var(--font-display); font-size: 1rem !important; color: var(--ink) !important; }
 .footer-nav { display: grid; gap: 11px; align-content: start; }
-.footer-nav h4 { font-family: var(--font-sans); font-size: .74rem; text-transform: uppercase; letter-spacing: .13em; color: var(--faint); margin-bottom: 3px; }
+.footer-nav h3 { font-family: var(--font-sans); font-size: .74rem; text-transform: uppercase; letter-spacing: .13em; color: var(--muted); margin-bottom: 3px; }
 .footer-nav a { color: var(--text); font-size: .93rem; text-decoration: none; transition: color .18s ease; }
 .footer-nav a:hover { color: var(--ink); text-decoration: none; }
 .footer-bottom {
@@ -830,6 +832,14 @@ button { font: inherit; }
 }
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
+
+  /* Mobile touch fixes */
+  .field input, .field textarea { font-size: 16px; } /* prevents iOS Safari auto-zoom on focus */
+  .faq-item summary { padding: 12px 0; }            /* bigger tap target for accordions */
+  .footer-nav a { padding: 7px 0; display: inline-block; }
+  .lang-btn { padding: 8px 7px; }                   /* larger hit area, same visual weight */
+  .contact-list a { display: inline-block; padding: 4px 0; }
+
   .compare-row { grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 16px 20px; }
   .compare-head { display: none; }
   .compare-name { grid-column: 1; }

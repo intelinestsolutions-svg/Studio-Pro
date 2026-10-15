@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-i18n-title="pv.doc.title" data-i18n-desc="pv.doc.desc">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/studio-pro-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 <link rel="canonical" href="https://prostudio.my/privacy.html" />
 
@@ -25,17 +25,22 @@
 <body>
 <header class="site-header" id="top">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Studio Pro home">
+    <a class="brand" href="index.html" aria-label="StudioPro home">
       <img src="assets/studio-pro-logo.png" alt="" width="40" height="40" class="brand-mark" />
       <span class="brand-name">Studio<span>Pro</span></span>
     </a>
     <nav class="nav" id="nav" aria-label="Primary">
-      <a href="index.html#services">Services</a>
-      <a href="index.html#care-plans">Care Plans</a>
-      <a href="index.html#work">Work</a>
-      <a href="index.html#newsletter">Newsletter</a>
-      <a href="index.html#contact" class="nav-cta">Get a quote</a>
+      <a href="index.html#services" data-i18n="nav.web">Services</a>
+      <a href="index.html#care-plans" data-i18n="nav.care">Care Plans</a>
+      <a href="index.html#work" data-i18n="nav.work">Work</a>
+      <a href="index.html#newsletter" data-i18n="nav.news">Newsletter</a>
+      <a href="index.html#contact" class="nav-cta" data-i18n="nav.cta">Get a quote</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">MS</button>
+    </div>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
     </button>
@@ -45,55 +50,55 @@
 <main>
   <section class="page-head">
     <div class="container">
-      <p class="eyebrow">Legal</p>
-      <h1>Privacy Policy</h1>
-      <p class="section-sub">Last updated: October 2026</p>
+      <p class="eyebrow" data-i18n="pv.eyebrow">Legal</p>
+      <h1 data-i18n="pv.h1">Privacy Policy</h1>
+      <p class="section-sub" data-i18n="pv.updated">Last updated: October 2026</p>
     </div>
   </section>
 
   <div class="container prose">
-    <p>
+    <p data-i18n="pv.intro">
       Studio Pro (“we”, “us”) respects your privacy. This policy explains what personal data
       we collect, why we collect it, and the choices you have. It is written to reflect
       Malaysia's Personal Data Protection Act 2010 (PDPA).
     </p>
 
-    <h2>What we collect</h2>
+    <h2 data-i18n="pv.h.collect">What we collect</h2>
     <ul>
-      <li><strong>Newsletter:</strong> your name (optional) and email address, plus your consent.</li>
-      <li><strong>Enquiries:</strong> your name, email, phone number (optional) and the message you send us.</li>
-      <li><strong>Basic technical data:</strong> standard server logs used to keep the site secure and running.</li>
+      <li data-i18n="pv.collect.1"><strong>Newsletter:</strong> your name (optional) and email address, plus your consent.</li>
+      <li data-i18n="pv.collect.2"><strong>Enquiries:</strong> your name, email, phone number (optional) and the message you send us.</li>
+      <li data-i18n="pv.collect.3"><strong>Basic technical data:</strong> standard server logs used to keep the site secure and running.</li>
     </ul>
 
-    <h2>How we use it</h2>
+    <h2 data-i18n="pv.h.use">How we use it</h2>
     <ul>
-      <li>To send you the newsletter you asked for.</li>
-      <li>To reply to your enquiry and provide a quote or service.</li>
-      <li>To keep our website secure and working correctly.</li>
+      <li data-i18n="pv.use.1">To send you the newsletter you asked for.</li>
+      <li data-i18n="pv.use.2">To reply to your enquiry and provide a quote or service.</li>
+      <li data-i18n="pv.use.3">To keep our website secure and working correctly.</li>
     </ul>
 
-    <h2>What we don't do</h2>
+    <h2 data-i18n="pv.h.dont">What we don't do</h2>
     <ul>
-      <li>We do not sell or rent your personal data.</li>
-      <li>We do not share it with third parties except service providers who help us operate (for example hosting or email delivery), under appropriate safeguards.</li>
-      <li>We do not send marketing email to anyone who has not opted in.</li>
+      <li data-i18n="pv.dont.1">We do not sell or rent your personal data.</li>
+      <li data-i18n="pv.dont.2">We do not share it with third parties except service providers who help us operate (for example hosting or email delivery), under appropriate safeguards.</li>
+      <li data-i18n="pv.dont.3">We do not send marketing email to anyone who has not opted in.</li>
     </ul>
 
-    <h2>How long we keep it</h2>
-    <p>
+    <h2 data-i18n="pv.h.keep">How long we keep it</h2>
+    <p data-i18n="pv.keep">
       Newsletter data is kept until you unsubscribe. Enquiry data is kept only as long as needed
       to serve you and for our records. You can ask us to delete it at any time.
     </p>
 
-    <h2>Your rights</h2>
-    <p>
+    <h2 data-i18n="pv.h.rights">Your rights</h2>
+    <p data-i18n="pv.rights">
       Under the PDPA you may request access to, correction of, or deletion of your personal data,
       and you may withdraw consent at any time. To do so, email
       <a href="mailto:sales@prostudio.my">sales@prostudio.my</a>. Every marketing email also
       includes a one-click unsubscribe link.
     </p>
 
-    <h2>Contact</h2>
+    <h2 data-i18n="pv.h.contact">Contact</h2>
     <p>
       Studio Pro · Kota Kinabalu, Sabah, Malaysia<br />
       <a href="mailto:sales@prostudio.my">sales@prostudio.my</a> · <a href="tel:+60138699933">013-869 9933</a>
@@ -103,11 +108,12 @@
 
 <footer class="site-footer">
   <div class="container footer-bottom">
-    <p>&copy; <span id="year">2026</span> Studio Pro. All rights reserved.</p>
-    <p><a href="index.html">Back to home</a></p>
+    <p>&copy; <span id="year">2026</span> Studio Pro. <span data-i18n="ft.rights">All rights reserved.</span></p>
+    <p><a href="index.html" data-i18n="pv.back">Back to home</a></p>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
