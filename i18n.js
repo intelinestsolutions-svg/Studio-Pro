@@ -45,6 +45,7 @@
     'why.f3d': 'Asas SEO on-page dan SEO tempatan disertakan, supaya pelanggan berhampiran dapat menemui anda.',
     'why.f4t': 'Sokongan yang menjawab',
     'why.f4d': 'Satu orang untuk dihubungi yang mengenali laman anda — dan Pelan Penjagaan yang menjaganya setiap bulan.',
+    'why.standards': '<strong>Kami amalkan apa yang kami dakwa.</strong> Laman web ini dimuatkan dengan pantas dan memperoleh 100/100 dalam Lighthouse untuk Kebolehcapaian, Amalan Terbaik dan SEO — piawaian yang sama yang kami bina untuk setiap pelanggan.',
 
     'sv.eyebrow': 'Pembinaan laman web',
     'sv.title': 'Pilih pakej yang sesuai dengan perniagaan anda',
@@ -202,6 +203,7 @@
     'nl.email': 'Alamat e-mel',
     'nl.consent': 'Saya bersetuju menerima e-mel sekali-sekala daripada Studio Pro dan menerima <a href="privacy.html">Dasar Privasi</a>.',
     'nl.btn': 'Langgan buletin',
+    'nl.trust': 'Sulit dan satu klik sahaja untuk berhenti melanggan.',
     'ph.name': 'Nama anda',
     'ph.email': 'anda@perniagaan.com',
     'ph.message': 'Laman web baharu, reka bentuk semula, Pelan Penjagaan…',
@@ -217,6 +219,7 @@
     'ct.phone2': 'Telefon / WhatsApp <span class="optional">(pilihan)</span>',
     'ct.message': 'Apa yang anda perlukan?',
     'ct.btn': 'Hantar pertanyaan',
+    'ct.trust': 'Kami akan balas dalam 1 hari bekerja. Tiada obligasi, tiada spam. Butiran anda kekal peribadi.',
 
     'ft.tagline': 'Reka bentuk &amp; pembangunan web.<br />Kota Kinabalu, Sabah, Malaysia.',
     'ft.note': 'Kami membina laman web profesional yang membantu perniagaan anda berkembang.',

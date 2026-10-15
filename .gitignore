@@ -1,6 +1,10 @@
 # Runtime data (newsletter sign-ups, enquiries)
 data/
 
+# Business docs — for reading only, never part of the website or the repo
+docs/
+BUSINESS-BLUEPRINT.md
+
 # Node
 node_modules/
 npm-debug.log*

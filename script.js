@@ -98,7 +98,15 @@
     lbClose.addEventListener('click', closeLb);
     lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !lb.hidden) closeLb();
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { closeLb(); return; }
+      if (e.key !== 'Tab') return;
+      // Keep keyboard focus inside the modal while it is open.
+      var f = lb.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
   }
 
@@ -108,12 +116,17 @@
   var aiwPanel = document.getElementById('aiwPanel');
   var aiwFrame = document.getElementById('aiwFrame');
   if (aiwOpen && aiwClose && aiwPanel && aiwFrame) {
+    var aiwLoading = document.getElementById('aiwLoading');
     var chatLoaded = false;
 
     var openChat = function () {
       if (!chatLoaded) {
         var src = aiwFrame.getAttribute('data-src');
-        if (src) { aiwFrame.setAttribute('src', src); chatLoaded = true; }
+        if (src) {
+          if (aiwLoading) aiwLoading.hidden = false;
+          aiwFrame.setAttribute('src', src);
+          chatLoaded = true;
+        }
       }
       aiwPanel.hidden = false;
       aiwOpen.setAttribute('aria-expanded', 'true');
@@ -124,6 +137,11 @@
       aiwOpen.setAttribute('aria-expanded', 'false');
       aiwOpen.focus();
     };
+
+    aiwFrame.addEventListener('load', function () {
+      var s = aiwFrame.getAttribute('src');
+      if (aiwLoading && s && s !== 'about:blank') aiwLoading.hidden = true;
+    });
 
     aiwOpen.addEventListener('click', function () {
       if (aiwPanel.hidden) openChat(); else closeChat();
@@ -149,7 +167,10 @@
   }
 
   function markInvalid(input, invalid) {
-    if (input) input.classList.toggle('invalid', !!invalid);
+    if (!input) return;
+    input.classList.toggle('invalid', !!invalid);
+    if (invalid) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
   }
 
   function postJSON(url, data) {
@@ -236,6 +257,8 @@
 
       if (!ok) {
         setMsg(cMsg, T('form.fillFields', 'Please fill in the highlighted fields.'), 'error');
+        var firstInvalid = contactForm.querySelector('.invalid');
+        if (firstInvalid) firstInvalid.focus();
         return;
       }
 
@@ -270,15 +293,47 @@
     var sticky = document.getElementById('stickyCta');
     if (!sticky) return;
     var contactSection = document.getElementById('contact');
-    if (!contactSection) return;
+    var body = document.body;
 
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        sticky.hidden = entry.isIntersecting;
-      });
-    }, { rootMargin: '0px 0px -120px 0px', threshold: 0 });
+    var contactVisible = false;
+    var scrolledEnough = window.scrollY > 600;
+    var hideTimer = null;
 
-    observer.observe(contactSection);
+    var update = function () {
+      var show = scrolledEnough && !contactVisible;
+      if (show) {
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        if (sticky.hidden) {
+          sticky.hidden = false;
+          requestAnimationFrame(function () { sticky.classList.add('visible'); });
+        } else {
+          sticky.classList.add('visible');
+        }
+        body.classList.add('sticky-on');
+      } else if (!sticky.hidden || sticky.classList.contains('visible')) {
+        sticky.classList.remove('visible');
+        body.classList.remove('sticky-on');
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+          if (!sticky.classList.contains('visible')) sticky.hidden = true;
+          hideTimer = null;
+        }, 260);
+      }
+    };
+
+    if (contactSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { contactVisible = entry.isIntersecting; });
+        update();
+      }, { rootMargin: '0px 0px -120px 0px', threshold: 0 }).observe(contactSection);
+    }
+
+    window.addEventListener('scroll', function () {
+      var v = window.scrollY > 600;
+      if (v !== scrolledEnough) { scrolledEnough = v; update(); }
+    }, { passive: true });
+
+    update();
   })();
 
   /* ---------- WhatsApp float animation ---------- */

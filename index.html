@@ -5,11 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Studio Pro — Web Design &amp; Development in Kota Kinabalu, Sabah</title>
 <meta name="description" content="Studio Pro builds fast, custom websites for Kota Kinabalu businesses — then keeps them secure, updated and easy to find on Google with one simple monthly Care Plan. One builder, one fixed price, real support." />
-<meta name="theme-color" content="#ffffff" />
-<meta property="og:title" content="Studio Pro — Web Design in Kota Kinabalu" />
-<meta property="og:description" content="Fast, custom websites with a monthly Care Plan. Hand-coded and locally supported in Sabah." />
+<meta name="theme-color" content="#0b1220" />
+<meta property="og:title" content="Studio Pro — Web Design &amp; Development in Kota Kinabalu, Sabah" />
+<meta property="og:description" content="Hand-coded websites for Sabah businesses — fast, accessible, SEO-ready. Fixed price, no lock-in, local support." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://prostudio.my/" />
+<meta property="og:image" content="https://prostudio.my/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Studio Pro — Web Design &amp; Development in Kota Kinabalu, Sabah" />
+<meta name="twitter:description" content="Hand-coded websites for Sabah businesses — fast, accessible, SEO-ready. Fixed price, no lock-in, local support." />
+<meta name="twitter:image" content="https://prostudio.my/assets/og-image.png" />
 <link rel="icon" href="assets/studio-pro-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -224,7 +231,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <!-- ======================= HERO ======================= -->
   <section class="hero">
@@ -333,6 +340,12 @@
           <h3 data-i18n="why.f4t">Support that answers</h3>
           <p data-i18n="why.f4d">One point of contact who knows your site — and a Care Plan that keeps it healthy monthly.</p>
         </article>
+      </div>
+
+      <div class="standards">
+        <p class="standards-note" data-i18n="why.standards">
+          <strong>We practise what we preach.</strong> This site loads fast and scores 100/100 in Lighthouse for Accessibility, Best Practices and SEO — the same standard we build to for every client.
+        </p>
       </div>
     </div>
   </section>
@@ -784,11 +797,11 @@
 
           <div class="field">
             <label for="subEmail" data-i18n="nl.email">Email address</label>
-            <input type="email" id="subEmail" name="email" autocomplete="email" placeholder="you@business.com" data-i18n-ph="ph.email" required />
+            <input type="email" id="subEmail" name="email" autocomplete="email" placeholder="you@business.com" data-i18n-ph="ph.email" aria-describedby="subMsg" required />
           </div>
 
           <div class="field field-check">
-            <input type="checkbox" id="subConsent" name="consent" required />
+            <input type="checkbox" id="subConsent" name="consent" aria-describedby="subMsg" required />
             <label for="subConsent" data-i18n="nl.consent">
               I agree to receive occasional emails from Studio Pro and accept the
               <a href="privacy.html">Privacy Policy</a>.
@@ -797,6 +810,7 @@
 
           <button type="submit" class="btn btn-primary btn-block" id="subSubmit" data-i18n="nl.btn">Subscribe to the newsletter</button>
           <p class="form-msg" id="subMsg" role="status" aria-live="polite"></p>
+          <p class="form-trust" data-i18n="nl.trust">Private, and one click to unsubscribe.</p>
         </form>
       </div>
     </div>
@@ -839,23 +853,24 @@
         <div class="field-row">
           <div class="field">
             <label for="cName" data-i18n="ct.name">Name</label>
-            <input type="text" id="cName" name="name" autocomplete="name" required />
+            <input type="text" id="cName" name="name" autocomplete="name" aria-describedby="contactMsg" required />
           </div>
           <div class="field">
             <label for="cEmail" data-i18n="ct.email">Email</label>
-            <input type="email" id="cEmail" name="email" autocomplete="email" required />
+            <input type="email" id="cEmail" name="email" autocomplete="email" aria-describedby="contactMsg" required />
           </div>
         </div>
         <div class="field">
           <label for="cPhone" data-i18n="ct.phone2">Phone / WhatsApp <span class="optional">(optional)</span></label>
-          <input type="tel" id="cPhone" name="phone" autocomplete="tel" />
+          <input type="tel" id="cPhone" name="phone" autocomplete="tel" aria-describedby="contactMsg" />
         </div>
         <div class="field">
           <label for="cMessage" data-i18n="ct.message">What do you need?</label>
-          <textarea id="cMessage" name="message" rows="4" placeholder="A new website, a redesign, a Care Plan…" data-i18n-ph="ph.message" required></textarea>
+          <textarea id="cMessage" name="message" rows="4" placeholder="A new website, a redesign, a Care Plan…" data-i18n-ph="ph.message" aria-describedby="contactMsg" required></textarea>
         </div>
         <button type="submit" class="btn btn-primary btn-block" id="contactSubmit" data-i18n="ct.btn">Send enquiry</button>
         <p class="form-msg" id="contactMsg" role="status" aria-live="polite"></p>
+        <p class="form-trust" data-i18n="ct.trust">We reply within 1 working day. No obligation, no spam. Your details stay private.</p>
       </form>
     </div>
   </section>
@@ -919,6 +934,7 @@
       <span class="aiw-title"><span class="aiw-dot"></span>Studio Pro AI</span>
       <button class="aiw-close" id="aiwClose" type="button" aria-label="Close chat">✕</button>
     </div>
+    <div class="aiw-loading" id="aiwLoading" aria-hidden="true"><span class="aiw-spinner"></span></div>
     <iframe class="aiw-frame" id="aiwFrame" title="Studio Pro AI chat" data-src="https://ai.prostudio.my/?embed=1" src="about:blank"></iframe>
   </div>
   <div class="aiw-row" id="aiwRow">
