@@ -149,5 +149,31 @@ but the safest thing is to **not upload them** to the public web root:
 > `.htaccess` **is** part of the website — keep it (it powers the 404 page, gzip, caching
 > and security headers).
 
-**Deploying:** `rsync -av --exclude-from=.deployignore ./ user@host:~/public_html/` uploads
-only the website files. On Vercel/Netlify-style hosts, `.vercelignore` does the same.
+**Deploying:** upload only the website files to the account that owns
+`prostudio.my`:
+
+```sh
+rsync -av --exclude-from=.deployignore ./ <USER>@<HOST>:~/public_html/
+```
+
+**The host and username are not recorded in this repo — you must supply them.**
+Take them from the hosting control panel for the `prostudio.my` account
+(hPanel → Files → FTP Accounts, or its SSH/FTP details).
+
+> Do **not** reuse the `HOSTINGER_*` credentials from the `Slot-Booking` repo.
+> Those belong to the `apps.sabahbuskers.my` account, which is a different
+> server from `prostudio.my`. Uploading with them targets the wrong site.
+
+`.github/workflows/deploy.yml` automates this once the four repository secrets
+below exist (repo → Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+| --- | --- |
+| `PROSTUDIO_FTP_HOST` | FTP server for the prostudio.my account |
+| `PROSTUDIO_FTP_PORT` | `21` |
+| `PROSTUDIO_FTP_USERNAME` | FTP account for prostudio.my (must contain `prostudio.my`) |
+| `PROSTUDIO_FTP_PASSWORD` | the FTP password (masked) |
+
+The workflow checks the username against `prostudio.my` before uploading, so a
+wrong credential fails loudly rather than publishing to the wrong site. Note the
+workflow file can only be pushed by a token with the **Workflows** permission.
