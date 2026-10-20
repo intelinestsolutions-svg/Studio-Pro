@@ -1,0 +1,25 @@
+{
+  "name": "Studio Pro — Web Design & Development",
+  "short_name": "Studio Pro",
+  "description": "Hand-coded, fast websites for Kota Kinabalu and Sabah businesses, with one monthly Care Plan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1220",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/studio-pro-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/studio-pro-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
