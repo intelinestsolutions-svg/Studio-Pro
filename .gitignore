@@ -1,8 +1,11 @@
 # Runtime data (newsletter sign-ups, enquiries)
 data/
 
-# Business docs — for reading only, never part of the website or the repo
-docs/
+# Business docs — for reading only, never part of the website or the repo.
+# The ERD is the exception: it is a shared deliverable, so it is tracked.
+docs/*
+!docs/erd.html
+!docs/erd.mmd
 BUSINESS-BLUEPRINT.md
 
 # Node

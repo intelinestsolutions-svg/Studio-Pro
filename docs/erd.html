@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>prostudio.my — Entity Relationship Diagram (pages · styles · images · design elements)</title>
+<style>
+  :root{
+    --ink:#0b1220; --text:#333f4f; --muted:#5a6a7a; --line:#e0e6ed; --line2:#cbd5e1;
+    --bg:#ffffff; --soft:#f5f8fa;
+    --primary:#0f3460; --accent:#0d9488; --plum:#6d4bd8; --amber:#b45309;
+    --radius:14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font); color:var(--text); background:var(--soft); -webkit-font-smoothing:antialiased;}
+  .page{max-width:1720px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:24px;margin:0 0 6px;color:var(--ink);letter-spacing:-.01em}
+  .sub{margin:0 0 18px;font-size:14px;color:var(--muted);max-width:900px;line-height:1.55}
+  .sub code{font-family:var(--mono);font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+  .toolbar{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+  .btn{font:600 12.5px/1 var(--font);padding:8px 12px;border-radius:9px;border:1px solid var(--line2);
+       background:#fff;color:var(--text);cursor:pointer}
+  .btn:hover{border-color:var(--primary);color:var(--primary)}
+  .btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+  /* ---------- stage ---------- */
+  .stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;
+         box-shadow:0 18px 44px rgba(11,18,32,.07);overflow:hidden}
+  #canvas{position:absolute;top:0;left:0;transform-origin:top left}
+  .zone{position:absolute;border-radius:16px;border:1px dashed rgba(15,52,96,.22);z-index:0}
+  .zone .zlabel{position:absolute;top:-14px;left:14px;font:700 11px/1 var(--font);letter-spacing:.08em;
+        text-transform:uppercase;padding:6px 10px;border-radius:99px;color:#fff;white-space:nowrap;
+        box-shadow:0 4px 12px rgba(11,18,32,.12)}
+  .zone .zsub{position:absolute;top:-10px;left:0;font:500 11px/1 var(--font);color:var(--muted);
+        white-space:nowrap;transform:translateY(26px)}
+
+  #wires{position:absolute;top:0;left:0;z-index:1;pointer-events:none;overflow:visible}
+  #labels{position:absolute;top:0;left:0;z-index:3;pointer-events:none;overflow:visible}
+
+  .card{position:absolute;z-index:2;background:#fff;border:1px solid var(--line2);border-radius:12px;
+        box-shadow:0 6px 18px rgba(11,18,32,.07);overflow:hidden;transition:opacity .15s, box-shadow .15s, transform .15s}
+  .card .hd{display:flex;align-items:center;gap:7px;padding:7px 10px;color:#fff;font:700 11.5px/1.2 var(--font);
+        letter-spacing:.06em;text-transform:uppercase}
+  .card .hd .dot{width:7px;height:7px;border-radius:2px;background:rgba(255,255,255,.65);flex:none}
+  .card .hd .cnt{margin-left:auto;font:600 10px/1 var(--font);letter-spacing:.02em;text-transform:none;
+        background:rgba(255,255,255,.18);padding:3px 6px;border-radius:99px}
+  .card .rows{padding:5px 0 7px}
+  .row{display:flex;gap:6px;padding:3px 10px;font-size:11px;line-height:1.45;align-items:baseline}
+  .row .k{flex:none;width:20px;font:700 9px/1.5 var(--font);letter-spacing:.04em;text-align:center;
+        border-radius:4px;background:#eef2f7;color:#64748b}
+  .row .k.pk{background:#fff2cf;color:#8a5b00}
+  .row .k.fk{background:#e2f4f1;color:#0b6b61}
+  .row .k.blank{background:transparent}
+  .row .n{flex:none;width:64px;font-weight:600;color:var(--ink);word-break:break-word}
+  .row .v{flex:1;color:var(--muted);word-break:break-word}
+  .row .v b{color:var(--text);font-weight:600}
+  .row .v .num{color:var(--ink);font-weight:700}
+  .card.on{box-shadow:0 0 0 2px var(--accent), 0 10px 26px rgba(13,148,136,.28);transform:translateY(-1px)}
+  #canvas.dim .card:not(.on){opacity:.32}
+  #canvas.dim .wire:not(.on){opacity:.16}
+  .wire{fill:none;stroke-width:1.7;transition:opacity .15s, stroke-width .15s}
+  .wire.on{stroke-width:2.6}
+  .lbl rect{fill:#fff;stroke:var(--line2)}
+  .lbl text{font:600 10px/1 var(--font);fill:#334155;text-anchor:middle;dominant-baseline:middle}
+  .lbl{transition:opacity .15s}
+  #canvas.dim .lbl:not(.on){opacity:.22}
+
+  /* ---------- legend + table ---------- */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:18px;
+         box-shadow:0 10px 26px rgba(11,18,32,.05)}
+  .panel h2{font-size:14px;margin:0 0 10px;color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12.5px;color:var(--muted);align-items:center}
+  .legend .it{display:flex;align-items:center;gap:7px}
+  .swatch{width:22px;height:4px;border-radius:2px;display:inline-block}
+  .chip{font:700 9px/1 var(--font);padding:4px 5px;border-radius:4px;background:#eef2f7;color:#64748b;letter-spacing:.04em}
+  .chip.pk{background:#fff2cf;color:#8a5b00}.chip.fk{background:#e2f4f1;color:#0b6b61}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+  td.rel{font-family:var(--mono);font-size:11.5px;color:var(--ink);white-space:nowrap}
+  td.rel .card-lbl{color:var(--muted)}
+  tbody tr:hover{background:#f8fafc}
+  .foot{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .stage{box-shadow:none}
+    .panel{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>prostudio.my — Entity Relationship Diagram</h1>
+  <p class="sub">
+    How the pages, sections, images, stylesheets, scripts and external services of the <b>Studio Pro</b>
+    website connect. Generated from the live source in <code>prostudio.my/</code>
+    (index.html 954 ln · styles.css 976 ln · script.js 358 ln · i18n.js 372 ln · server.mjs 338 ln).
+    Hover any entity to trace its relationships.
+  </p>
+
+  <div class="toolbar">
+    <button class="btn active" id="fitBtn">Fit to width</button>
+    <button class="btn" id="fullBtn">100%</button>
+    <span style="font-size:12px;color:var(--muted)">Click a box to pin its links · Esc to clear</span>
+  </div>
+
+  <div class="stage" id="stage">
+    <div id="canvas">
+      <svg id="wires"></svg>
+      <svg id="labels"></svg>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Legend</h2>
+    <div class="legend">
+      <span class="it"><span class="chip pk">PK</span> primary key / main identifier</span>
+      <span class="it"><span class="chip fk">FK</span> foreign key → related entity</span>
+      <span class="it"><span class="swatch" style="background:#0f3460"></span> structure &amp; content</span>
+      <span class="it"><span class="swatch" style="background:#6d4bd8"></span> presentation (design system)</span>
+      <span class="it"><span class="swatch" style="background:#0d9488"></span> behaviour &amp; data flow</span>
+      <span class="it"><span class="swatch" style="background:#b45309"></span> external services</span>
+      <span class="it">straight line = adjacent entities</span>
+      <span class="it">elbow line = routed around other entities</span>
+    </div>
+    <div class="legend" style="margin-top:8px">
+      <span class="it"><b style="color:var(--ink)">1:N</b>&nbsp;one page → many sections</span>
+      <span class="it"><b style="color:var(--ink)">1:1</b>&nbsp;one page → one stylesheet</span>
+      <span class="it"><b style="color:var(--ink)">N:M</b>&nbsp;many blocks share many images</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Relationships</h2>
+    <table>
+      <thead><tr><th style="width:46%">Relationship</th><th style="width:10%">Card.</th><th>Meaning</th></tr></thead>
+      <tbody id="relBody"></tbody>
+    </table>
+    <p class="foot">
+      Entities are read as database tables: <b>PK</b> = the identifying attribute, <b>FK</b> = the link back to
+      another entity. Values were taken from the actual files (line counts, IDs, prices, file names), not from a
+      template. A Mermaid source version lives next to this file as <code>erd.mmd</code>.
+    </p>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. MODEL — columns (zones), entities (tables), edges
+   ========================================================= */
+const COLS = [
+  {label:'① Structure & content', sub:'index.html · privacy.html · 404.html', tint:'#eef3fb', accent:'#0f3460'},
+  {label:'② Presentation',         sub:'styles.css · tokens · type · images',  tint:'#f4f0fd', accent:'#6d4bd8'},
+  {label:'③ Behaviour & language', sub:'script.js · i18n.js · external calls',  tint:'#e9f7f5', accent:'#0d9488'},
+  {label:'④ Server, data & knowledge', sub:'server.mjs · CSV · knowledge.json', tint:'#fff4e6', accent:'#b45309'}
+];
+
+/* row = shared layout row (guarantees free horizontal corridors between rows) */
+const NODES = [
+  /* ---------- column 0 : structure & content ---------- */
+  {id:'page', col:0, row:0, name:'Page', cnt:'3 routes', rows:[
+    ['PK','page_id','<b>index</b> · <b>privacy</b> · <b>404</b>'],
+    ['','route','/ · /privacy.html · 404.html'],
+    ['','file','index.html (954 ln) · privacy.html (119) · 404.html (31)'],
+    ['','links','styles.css · i18n.js · script.js'],
+    ['','meta','canonical · Open Graph · 4 × JSON-LD'],
+    ['','lang','en default · ms optional (sp.lang)']
+  ]},
+  {id:'section', col:0, row:1, name:'Section', cnt:'11 in index', rows:[
+    ['PK','section_id','anchor id'],
+    ['FK','page_id','→ Page'],
+    ['','anchors','hero · why · services · care-plans · pricing · work · process · testimonials · faq · newsletter · contact'],
+    ['','count','11 (privacy/404 have none)'],
+    ['','classes','.section · .section-soft · .compare-band'],
+    ['','i18n','223 data-i18n keys bound']
+  ]},
+  {id:'block', col:0, row:2, name:'Content block', cnt:'~30 items', rows:[
+    ['PK','block_id','block type'],
+    ['FK','section_id','→ Section'],
+    ['','tiers','build ×3 (RM1,600 / 3,800 / 7,500+) · care ×3 (RM99 / 249 / 499)'],
+    ['','copy','FAQ ×8 · process steps ×4 · quotes ×3 · compare rows ×3'],
+    ['','hooks','.tier-card · .work-shot · .quote · <details>']
+  ]},
+  {id:'form', col:0, row:3, name:'Form', cnt:'2', rows:[
+    ['PK','form_id','form element id'],
+    ['FK','section_id','→ Section'],
+    ['','instances','#subscribeForm (#newsletter) · #contactForm (#contact)'],
+    ['','fields','name · email · consent · phone · message'],
+    ['','client','validate → .form-msg aria-live'],
+    ['','submit','fetch() POST JSON']
+  ]},
+  {id:'component', col:0, row:4, name:'Component', cnt:'8 static blocks', rows:[
+    ['PK','component_id','reusable block'],
+    ['FK','page_id','→ Page'],
+    ['','chrome','site-header · site-footer · skip link · sticky CTA'],
+    ['','visual','hero browser mockup · trust bar · work lightbox'],
+    ['','floating','AI chat widget · WhatsApp button'],
+    ['','nav','anchor links #why … #contact']
+  ]},
+  {id:'seo', col:0, row:5, name:'SEO artifact', cnt:'4 files', rows:[
+    ['PK','artifact_id','artifact'],
+    ['FK','page_id','→ Page'],
+    ['','sitemap','sitemap.xml — 2 URLs (/, /privacy.html)'],
+    ['','robots','robots.txt — blocks /docs /data knowledge.json README'],
+    ['','social','assets/og-image.png (398 KB)'],
+    ['','schema','Organization · Service · FAQPage · WebPage']
+  ]},
+
+  /* ---------- column 1 : presentation ---------- */
+  {id:'css', col:1, row:0, name:'Stylesheet', cnt:'1 file', rows:[
+    ['PK','css_id','styles.css'],
+    ['','size','976 lines · single file · no build step'],
+    ['','used-by','index · privacy · 404'],
+    ['','pulls-in','Google Fonts CSS + preconnect ×2']
+  ]},
+  {id:'cssblock', col:1, row:1, name:'CSS block', cnt:'20 blocks', rows:[
+    ['PK','block_id','comment-delimited section'],
+    ['FK','css_id','→ Stylesheet'],
+    ['','blocks','tokens · reset · header · buttons · hero · sections · tier/work grids · newsletter · forms · FAQ · WhatsApp · sticky CTA · contact · footer · lightbox · AI chat · legal · reveal · pulse'],
+    ['','queries','@1040 / @940 / @760 · hover:none · prefers-reduced-motion']
+  ]},
+  {id:'token', col:1, row:2, name:'Design token', cnt:'38 vars', rows:[
+    ['PK','token',':root custom property'],
+    ['FK','css_id','→ Stylesheet'],
+    ['','count','38 CSS variables'],
+    ['','colour','--ink · --primary #0f3460 · --accent #0d9488 · 5 gradients'],
+    ['','shape','--radius 18 · 4 shadows · --max 1180 · --gutter 24'],
+    ['','type','--font-display · --font-sans · --ease']
+  ]},
+  {id:'image', col:1, row:3, name:'Image asset', cnt:'8 files', rows:[
+    ['PK','asset_id','path'],
+    ['','logo','assets/studio-pro-logo.png — favicon, header, footer, privacy'],
+    ['','social','assets/og-image.png — OG / Twitter card'],
+    ['','work','assets/work/*.png ×6 — 1440×1080, ≈6.3 MB, lazy'],
+    ['','used-in','#work grid · lightbox · <head> tags']
+  ]},
+  {id:'font', col:1, row:4, name:'Font', cnt:'2 families', rows:[
+    ['PK','family','typeface'],
+    ['','display','Fraunces — display headings'],
+    ['','body','Inter — body, UI, buttons'],
+    ['','host','fonts.googleapis.com (external)'],
+    ['','mapped','--font-display · --font-sans']
+  ]},
+
+  /* ---------- column 2 : behaviour & language ---------- */
+  {id:'script', col:2, row:0, name:'Script', cnt:'3 files', rows:[
+    ['PK','script_id','file'],
+    ['','script.js','358 lines — all behaviour'],
+    ['','i18n.js','372 lines — MS dictionary (181 keys)'],
+    ['','gtag','async G-NYL7EBP45F (GA4)'],
+    ['','order','i18n.js → script.js']
+  ]},
+  {id:'behaviour', col:2, row:1, name:'Behaviour unit', cnt:'8 units', rows:[
+    ['PK','unit_id','feature in script.js'],
+    ['FK','script_id','→ Script'],
+    ['','units','mobile-nav · header-on-scroll · reveal (IntersectionObserver) · work lightbox · sticky CTA · #year'],
+    ['','chat','lazy iframe → ai.prostudio.my (data-src)'],
+    ['','forms','postJSON() → /api/subscribe · /api/contact'],
+    ['','a11y','focus handling · aria-live · reduced-motion']
+  ]},
+  {id:'i18n', col:2, row:2, name:'I18N key', cnt:'223 keys', rows:[
+    ['PK','key','e.g. nav.why'],
+    ['','english','default text lives in the HTML'],
+    ['','ms','181 Malay overrides in i18n.js'],
+    ['','markup','data-i18n · data-i18n-ph · data-i18n-title'],
+    ['','storage','localStorage sp.lang · updates <html lang>']
+  ]},
+  {id:'external', col:2, row:3, name:'External service', cnt:'4 integrations', rows:[
+    ['PK','service','third party'],
+    ['','fonts','Google Fonts — Fraunces + Inter'],
+    ['','analytics','GA4 gtag G-NYL7EBP45F'],
+    ['','contact','wa.me/60138699933 · tel:+60138699933 · mailto:sales@prostudio.my'],
+    ['','ai-chat','ai.prostudio.my/?embed=1 (iframe, lazy)']
+  ]},
+
+  /* ---------- column 3 : server, data & knowledge ---------- */
+  {id:'server', col:3, row:0, name:'Server', cnt:'server.mjs', rows:[
+    ['PK','server_id','server.mjs — 338 ln, 0 deps'],
+    ['','routes','GET / → index.html · 404.html fallback'],
+    ['','guards','isInternalPath() hides /docs /data knowledge.json README'],
+    ['','listen','PORT || 8080']
+  ]},
+  {id:'api', col:3, row:1, name:'API endpoint', cnt:'2 routes', rows:[
+    ['PK','path','method + route'],
+    ['','POST','/api/subscribe → handleSubscribe()'],
+    ['','POST','/api/contact → handleContact()'],
+    ['','guard','JSON ≤ 32 KB · validate · de-dupe e-mail'],
+    ['','hook','sendEmail() → your mail provider']
+  ]},
+  {id:'store', col:3, row:2, name:'Data store', cnt:'2 CSV files', rows:[
+    ['PK','file','data/*.csv'],
+    ['','subscribers','timestamp,name,email,source'],
+    ['','enquiries','timestamp,name,email,phone,message'],
+    ['','create','on first write (ensureData())'],
+    ['','note','personal data — never public']
+  ]},
+  {id:'kb', col:3, row:3, name:'Knowledge base', cnt:'knowledge.json', rows:[
+    ['PK','kb_id','knowledge.json — 11.7 KB'],
+    ['','sections','studio · positioning · builds · care plans · process · faq · ms'],
+    ['','sync','kept in step with the site copy'],
+    ['','used-by','ai.prostudio.my assistant only']
+  ]}
+];
+
+const CAT = {structure:'#0f3460', present:'#6d4bd8', behave:'#0d9488', extern:'#b45309'};
+
+/* f = from, t = to, lbl = chip text, card = cardinality, cat = colour, why = table text */
+const EDGES = [
+  {f:'page', t:'section',   lbl:'1:N',   card:'1:N', cat:'structure', why:'a page contains 11 anchored sections (index only)'},
+  {f:'section', t:'block',  lbl:'1:N',   card:'1:N', cat:'structure', why:'a section holds many content blocks (tiers, FAQ, quotes)'},
+  {f:'section', t:'form',   lbl:'1:N',   card:'1:N', cat:'structure', why:'#newsletter and #contact sections own the two forms'},
+  {f:'page', t:'component', lbl:'1:N',   card:'1:N', cat:'structure', why:'header, footer, sticky CTA, lightbox, chat widget ride on every page'},
+  {f:'page', t:'seo',       lbl:'1:N',   card:'1:N', cat:'structure', why:'sitemap, robots, OG image and JSON-LD describe each page'},
+  {f:'page', t:'css',       lbl:'1:1',   card:'1:1', cat:'present',   why:'every page links the single styles.css in <head>'},
+  {f:'section', t:'cssblock',lbl:'styles',card:'1:N',cat:'present',   why:'each section is styled by its CSS block (hero, tiers, work, FAQ…)'},
+  {f:'block', t:'image',    lbl:'shows', card:'N:M', cat:'present',   why:'work cards and testimonials embed the screenshots'},
+  {f:'component', t:'image',lbl:'logo',  card:'N:M', cat:'present',   why:'header/footer brand mark and the favicon reuse the logo'},
+  {f:'token', t:'font',     lbl:'maps',  card:'N:1', cat:'present',   why:'--font-display / --font-sans resolve to the two families'},
+  {f:'behaviour', t:'i18n', lbl:'spT()', card:'1:N', cat:'behave',    why:'form messages and swaps are read through spT(key, en)'},
+  {f:'script', t:'behaviour',lbl:'1:N',  card:'1:N', cat:'behave',    why:'script.js is the container for the 8 behaviour units'},
+  {f:'behaviour', t:'external',lbl:'iframe',card:'1:1',cat:'behave',  why:'the chat widget lazily loads ai.prostudio.my in an iframe'},
+  {f:'script', t:'api',     lbl:'calls', card:'1:N', cat:'behave',    why:'postJSON() posts to the two API routes'},
+  {f:'server', t:'api',     lbl:'routes',card:'1:N', cat:'behave',    why:'server.mjs dispatches POST /api/subscribe and /api/contact'},
+  {f:'api', t:'store',      lbl:'writes',card:'1:N', cat:'behave',    why:'each successful submit appends a row to a CSV'},
+  {f:'page', t:'script',    lbl:'loads', card:'1:N', cat:'behave',    why:'i18n.js then script.js are loaded before </body>'},
+  {f:'section', t:'i18n',   lbl:'binds', card:'1:N', cat:'behave',    why:'data-i18n / data-i18n-ph attributes bind copy to translation keys'},
+  {f:'form', t:'api',       lbl:'POST',  card:'1:1', cat:'behave',    why:'subscribeForm → /api/subscribe, contactForm → /api/contact'},
+  {f:'external', t:'font',  lbl:'serves',card:'1:N', cat:'extern',    why:'Google Fonts CDN serves Fraunces + Inter'},
+  {f:'kb', t:'external',    lbl:'feeds', card:'1:1', cat:'extern',    why:'knowledge.json feeds the ai.prostudio.my assistant'},
+  {f:'page', t:'external',  lbl:'links', card:'1:N', cat:'extern',    why:'fonts, GA4, WhatsApp / tel / mailto and the AI iframe leave the site'}
+];
+
+/* =========================================================
+   2. LAYOUT — shared row grid keeps every corridor free
+   ========================================================= */
+const COL_X = [48, 434, 820, 1206], COL_W = 330, GUT = 56, ROW_GAP = 54, TOP = 66;
+const canvas = document.getElementById('canvas');
+const wires  = document.getElementById('wires');
+const labels = document.getElementById('labels');
+
+/* --- build cards --- */
+const els = {};
+NODES.forEach(n => {
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.dataset.id = n.id;
+  c.style.left = COL_X[n.col] + 'px';
+  c.style.top = '0px';
+  c.style.width = COL_W + 'px';
+  const accent = COLS[n.col].accent;
+  let html = '<div class="hd" style="background:' + accent + '"><span class="dot"></span>' + n.name +
+             '<span class="cnt">' + n.cnt + '</span></div><div class="rows">';
+  n.rows.forEach(r => {
+    const kind = r[0], k = kind ? kind.toLowerCase() : 'blank';
+    html += '<div class="row"><span class="k ' + k + '">' + (kind || '') + '</span>' +
+            '<span class="n">' + r[1] + '</span><span class="v">' + r[2] + '</span></div>';
+  });
+  html += '</div>';
+  c.innerHTML = html;
+  canvas.appendChild(c);
+  els[n.id] = c;
+});
+
+/* --- measure, then align rows on a shared grid --- */
+const rowMax = {};
+NODES.forEach(n => { rowMax[n.row] = Math.max(rowMax[n.row] || 0, els[n.id].offsetHeight); });
+const rowY = {}; let y = TOP;
+for (let r = 0; r <= 5; r++) { rowY[r] = y; y += rowMax[r] + ROW_GAP; }
+NODES.forEach(n => { els[n.id].style.top = rowY[n.row] + 'px'; });
+
+const H = Math.max(...NODES.map(n => els[n.id].offsetTop + els[n.id].offsetHeight));
+const W = COL_X[3] + COL_W + 48;
+canvas.style.width = W + 'px';
+canvas.style.height = (H + 40) + 'px';
+wires.setAttribute('width', W);  wires.setAttribute('height', H + 40);
+labels.setAttribute('width', W); labels.setAttribute('height', H + 40);
+
+/* --- zones --- */
+COLS.forEach((col, i) => {
+  const rowsHere = NODES.filter(n => n.col === i).map(n => n.row);
+  const last = Math.max(...rowsHere);
+  const z = document.createElement('div');
+  z.className = 'zone';
+  z.style.left = (COL_X[i] - 18) + 'px';
+  z.style.width = (COL_W + 36) + 'px';
+  z.style.top = (TOP - 46) + 'px';
+  z.style.height = (rowY[last] + rowMax[last] + 18 - (TOP - 46)) + 'px';
+  z.style.background = col.tint;
+  z.innerHTML = '<span class="zlabel" style="background:' + col.accent + '">' + col.label + '</span>' +
+                '<span class="zsub" style="left:14px;top:14px;position:absolute;transform:none;color:' + col.accent + ';opacity:.75">' + col.sub + '</span>';
+  canvas.insertBefore(z, canvas.firstChild);
+});
+
+/* =========================================================
+   3. WIRES — straight when adjacent, elbow-routed otherwise
+   ========================================================= */
+const box = id => {
+  const e = els[id], n = NODES.find(x => x.id === id);
+  return {x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight, col: n.col, row: n.row,
+          cx: e.offsetLeft + e.offsetWidth / 2, cy: e.offsetTop + e.offsetHeight / 2,
+          r: e.offsetLeft + e.offsetWidth, b: e.offsetTop + e.offsetHeight};
+};
+
+function rounded(pts, rad) {
+  const p = pts.filter((q, i) => i === 0 || Math.hypot(q[0] - pts[i-1][0], q[1] - pts[i-1][1]) > 1);
+  let d = 'M ' + p[0][0] + ' ' + p[0][1];
+  for (let i = 1; i < p.length - 1; i++) {
+    const a = p[i-1], c = p[i], e = p[i+1];
+    const l1 = Math.hypot(c[0]-a[0], c[1]-a[1]), l2 = Math.hypot(e[0]-c[0], e[1]-c[1]);
+    if (!l1 || !l2) continue;
+    const rr = Math.min(rad, l1/2, l2/2);
+    d += ' L ' + (c[0] - (c[0]-a[0])/l1*rr) + ' ' + (c[1] - (c[1]-a[1])/l1*rr) +
+         ' Q ' + c[0] + ' ' + c[1] + ' ' + (c[0] + (e[0]-c[0])/l2*rr) + ' ' + (c[1] + (e[1]-c[1])/l2*rr);
+  }
+  const last = p[p.length - 1];
+  return d + ' L ' + last[0] + ' ' + last[1];
+}
+
+function pathFor(S, T, i) {
+  const lane = ((i % 3) - 1) * 11;           /* keep parallel wires apart */
+  const dc = T.col - S.col, dr = T.row - S.row;
+
+  /* adjacent rows, same column → plain vertical line */
+  if (dc === 0 && Math.abs(dr) === 1) {
+    return dr > 0 ? 'M ' + S.cx + ' ' + S.b + ' L ' + T.cx + ' ' + T.y
+                  : 'M ' + S.cx + ' ' + S.y + ' L ' + T.cx + ' ' + T.b;
+  }
+  /* neighbouring columns (±1 row) → curve through the vertical gutter */
+  if (Math.abs(dc) === 1 && Math.abs(dr) <= 1) {
+    const x1 = dc > 0 ? S.r : S.x, x2 = dc > 0 ? T.x : T.r;
+    const dx = Math.max(26, Math.abs(x2 - x1) * 0.45);
+    const c1 = dc > 0 ? x1 + dx : x1 - dx, c2 = dc > 0 ? x2 - dx : x2 + dx;
+    return 'M ' + x1 + ' ' + S.cy + ' C ' + c1 + ' ' + S.cy + ', ' + c2 + ' ' + T.cy + ', ' + x2 + ' ' + T.cy;
+  }
+  /* everything else → route through the free corridors (column gutter + row gutter) */
+  const right = dc >= 0;
+  const vg = right ? COL_X[S.col] + COL_W + GUT / 2 + lane : COL_X[S.col] - GUT / 2 + lane;
+  const exitX = right ? S.r : S.x;
+  let hy;
+  if (dr >= 0) hy = (T.row === 0) ? 56 : rowY[T.row] - ROW_GAP / 2 + lane;
+  else         hy = rowY[T.row] + rowMax[T.row] + ROW_GAP / 2 + lane;
+  const endY = dr >= 0 ? T.y : T.b;
+  return rounded([[exitX, S.cy], [vg, S.cy], [vg, hy], [T.cx, hy], [T.cx, endY]], 12);
+}
+
+/* marker defs (one arrow head per colour) */
+const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+Object.entries(CAT).forEach(([k, col]) => {
+  const m = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+  m.setAttribute('id', 'arw-' + k); m.setAttribute('viewBox', '0 0 10 10');
+  m.setAttribute('refX', '9'); m.setAttribute('refY', '5');
+  m.setAttribute('markerUnits', 'userSpaceOnUse'); m.setAttribute('markerWidth', '9'); m.setAttribute('markerHeight', '9');
+  m.setAttribute('orient', 'auto');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', 'M0,1 L9,5 L0,9 z'); p.setAttribute('fill', col);
+  m.appendChild(p); defs.appendChild(m);
+});
+wires.appendChild(defs);
+
+const wireEls = [];
+const placedChips = [];
+const labelItems = [];
+
+function cardRects() {
+  return NODES.map(n => { const el = els[n.id];
+    return {l: el.offsetLeft, t: el.offsetTop, r: el.offsetLeft + el.offsetWidth, b: el.offsetTop + el.offsetHeight}; });
+}
+
+/* place a chip on its wire where it collides with the least: entity cards,
+   other chips and the canvas edge all add to the penalty */
+function placeLabel(it) {
+  const len = it.path.getTotalLength(), mid = len / 2;
+  const rects = cardRects();
+  const hw = it.text.length * 3.4 + 9, hh = 10;
+  const penalty = p => {
+    if (p.x - hw < 0 || p.x + hw > W || p.y - hh < 0 || p.y + hh > H) return 1e6;
+    let s = 0;
+    rects.forEach(r => { const ox = Math.min(p.x + hw, r.r + 6) - Math.max(p.x - hw, r.l - 6),
+                               oy = Math.min(p.y + hh, r.b + 6) - Math.max(p.y - hh, r.t - 6);
+                         if (ox > 0 && oy > 0) s += ox * oy; });
+    placedChips.forEach(r => { if (r === it.chip) return;
+                         const ox = Math.min(p.x + hw, r.r) - Math.max(p.x - hw, r.l),
+                               oy = Math.min(p.y + hh, r.b) - Math.max(p.y - hh, r.t);
+                         if (ox > 0 && oy > 0) s += ox * oy * 4; });
+    return s;
+  };
+  const midP = it.path.getPointAtLength(mid);
+  let best = midP, bestScore = penalty(midP);
+  if (bestScore > 0) for (let k = 1; k <= 44; k++) {
+    const off = k * (len / 92);
+    [mid - off, mid + off].forEach(o => {
+      if (o < 0 || o > len) return;
+      const p = it.path.getPointAtLength(o), sc = penalty(p) + Math.abs(o - mid) * 0.35;
+      if (sc < bestScore) { bestScore = sc; best = p; }
+    });
+  }
+  const pt = best;
+  const b = it.txt.getBBox();
+  const l = pt.x - b.width / 2 - 6, t = pt.y - b.height / 2 - 4, rr = l + b.width + 12, bb = t + b.height + 8;
+  it.rect.setAttribute('x', l); it.rect.setAttribute('y', t);
+  it.rect.setAttribute('width', b.width + 12); it.rect.setAttribute('height', b.height + 8);
+  it.txt.setAttribute('x', pt.x); it.txt.setAttribute('y', pt.y);
+  Object.assign(it.chip, {l: l, t: t, r: rr, b: bb});
+}
+EDGES.forEach((e, i) => {
+  const S = box(e.f), T = box(e.t), color = CAT[e.cat];
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', pathFor(S, T, i));
+  path.setAttribute('class', 'wire');
+  path.setAttribute('stroke', color);
+  path.setAttribute('marker-end', 'url(#arw-' + e.cat + ')');
+  path.dataset.f = e.f; path.dataset.t = e.t;
+  wires.appendChild(path);
+  wireEls.push(path);
+
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('class', 'lbl'); g.dataset.f = e.f; g.dataset.t = e.t;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('rx', 7); rect.setAttribute('ry', 7);
+  const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  txt.textContent = e.lbl;
+  g.appendChild(rect); g.appendChild(txt); labels.appendChild(g);
+
+  const chip = {l: 0, t: 0, r: 0, b: 0};
+  placedChips.push(chip);
+  labelItems.push({path: path, text: e.lbl, rect: rect, txt: txt, chip: chip});
+});
+labelItems.forEach(placeLabel);          /* pass 1 — in document order */
+labelItems.forEach(placeLabel);          /* pass 2 — dodge chips placed later */
+
+/* =========================================================
+   4. INTERACTION — hover / click to trace, table, scaling
+   ========================================================= */
+const cv = canvas;
+function highlight(id) {
+  cv.classList.add('dim');
+  const keep = new Set([id]);
+  wireEls.forEach(w => { if (w.dataset.f === id || w.dataset.t === id) keep.add(w.dataset.f + '>' + w.dataset.t); });
+  NODES.forEach(n => { els[n.id].classList.toggle('on', keep.has(n.id)); });
+  wireEls.forEach(w => w.classList.toggle('on', w.dataset.f === id || w.dataset.t === id));
+  labels.querySelectorAll('.lbl').forEach(g =>
+    g.classList.toggle('on', g.dataset.f === id || g.dataset.t === id));
+}
+function clear() { cv.classList.remove('dim'); document.querySelectorAll('.card.on').forEach(e => e.classList.remove('on'));
+  wireEls.forEach(w => w.classList.remove('on')); labels.querySelectorAll('.on').forEach(g => g.classList.remove('on')); }
+
+let pinned = null;
+NODES.forEach(n => {
+  els[n.id].addEventListener('mouseenter', () => { if (!pinned) highlight(n.id); });
+  els[n.id].addEventListener('mouseleave', () => { if (!pinned) clear(); });
+  els[n.id].addEventListener('click', ev => {
+    ev.stopPropagation();
+    if (pinned === n.id) { pinned = null; clear(); } else { pinned = n.id; highlight(n.id); }
+  });
+});
+document.addEventListener('click', () => { pinned = null; clear(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; clear(); } });
+
+/* relationship table */
+const byId = id => NODES.find(n => n.id === id).name;
+document.getElementById('relBody').innerHTML = EDGES.map(e =>
+  '<tr><td class="rel">' + byId(e.f) + ' <span class="card-lbl">──</span> ' + byId(e.t) + '</td>' +
+  '<td class="rel">' + e.card + '</td><td>' + e.why + '</td></tr>').join('');
+
+/* fit / 100% */
+const stage = document.getElementById('stage');
+let mode = 'fit';
+function apply() {
+  const avail = stage.clientWidth;
+  const s = mode === 'fit' ? Math.min(1, avail / W) : 1;
+  cv.style.transform = 'scale(' + s + ')';
+  cv.style.left = Math.max(0, (avail - W * s) / 2) + 'px';
+  stage.style.height = (H + 40) * s + 'px';
+}
+document.getElementById('fitBtn').onclick = function () { mode = 'fit'; this.classList.add('active');
+  document.getElementById('fullBtn').classList.remove('active'); apply(); };
+document.getElementById('fullBtn').onclick = function () { mode = 'full'; this.classList.add('active');
+  document.getElementById('fitBtn').classList.remove('active'); apply(); };
+window.addEventListener('resize', apply);
+apply();
+</script>
+</body>
+</html>

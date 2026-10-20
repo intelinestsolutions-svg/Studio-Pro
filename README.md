@@ -34,10 +34,13 @@ browser — everything renders, but the newsletter and contact forms need the se
 | `i18n.js` | Bilingual EN \| MS switcher — English lives in the HTML, Malay in this file |
 | `server.mjs` | Zero-dependency static server + `/api/subscribe` and `/api/contact` |
 | `knowledge.json` | Reusable studio/offer/FAQ knowledge base for the AI assistant *(internal)* |
-| `docs/pricing-logic.md` | How the prices were derived vs. local competitors *(internal)* |
+| `docs/erd.html` | Interactive entity-relationship diagram of the whole site — open it in a browser |
+| `docs/erd.mmd` | The same ERD as Mermaid source (for editors/GitHub rendering) |
+| `erm/agent.js`, `erm/agent-knowledge.js` | Standalone browser sales agent for `erm.prostudio.my` *(not used by this site)* |
 | `privacy.html` | PDPA-aligned privacy policy |
 | `404.html` | Friendly not-found page |
 | `robots.txt`, `sitemap.xml` | SEO basics |
+| `site.webmanifest` | Web app manifest (theme colour, installable icon) |
 | `assets/studio-pro-logo.png` | Logo |
 | `assets/work/*.png` | Real 1440×1080 screenshots of live client sites |
 | `data/` | Created on first submit — `subscribers.csv`, `enquiries.csv` |
@@ -96,10 +99,10 @@ including the "domain and hosting free for the first year" rule.
 ## Pricing
 
 Prices are published, fixed once agreed, and derived from a comparison against local
-competitors (freelancers, DIY templates and KK agencies). The reasoning, price-floor
-formula and guardrails live in **`docs/pricing-logic.md`**; the customer-facing summary is the
-**"Where our pricing sits"** section (`#pricing`) on the page. The comparison stays
-generic — no competitor is named.
+competitors (freelancers, DIY templates and KK agencies). The customer-facing summary is the
+**"Where our pricing sits"** section (`#pricing`) on the page; the comparison stays
+generic — no competitor is named. The detailed derivation lives in the owner's private
+pricing notes (kept outside this repo).
 
 ---
 
@@ -121,7 +124,7 @@ generic — no competitor is named.
 
 1. Point `prostudio.my` DNS at the host, then serve **only the website files**
    (`index.html`, `privacy.html`, `404.html`, `styles.css`, `script.js`, `i18n.js`,
-   `robots.txt`, `sitemap.xml`, `assets/`, plus `server.mjs` if you keep the API).
+   `site.webmanifest`, `robots.txt`, `sitemap.xml`, `assets/`, plus `server.mjs` if you keep the API).
    The internal files below must **not** be uploaded to the public web root.
 2. Replace the three testimonial attributions with approved client quotes when ready.
 3. Confirm the phone number, email and prices still match the current offer sheet, and
@@ -135,9 +138,10 @@ These live in the repo for your own use. `server.mjs` and `.htaccess` block them
 `robots.txt` disallows them, and `.deployignore` / `.vercelignore` exclude them from deploys —
 but the safest thing is to **not upload them** to the public web root:
 
-- `docs/pricing-logic.md` — how prices are derived, plus the margin guardrails
-- `README.md` — this file
 - `knowledge.json` — knowledge base for the AI assistant (served by `ai.prostudio.my`)
+- `README.md` — this file
+- `docs/` — internal notes, plus `erd.html` / `erd.mmd` (the site map diagram)
+- `erm/` — standalone sales agent for `erm.prostudio.my` (its own deploy)
 - `server.mjs` — server code (only upload if you run the Node API on the host)
 - `package.json` — Node metadata for the server
 - `data/` — newsletter and enquiry CSVs (contains personal data)

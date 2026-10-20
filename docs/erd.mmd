@@ -1,0 +1,145 @@
+%% prostudio.my — Entity Relationship Diagram (source for docs/erd.html)
+%% Entities = files/structures of the site, relations = how they connect.
+
+erDiagram
+    PAGE ||--o{ SECTION        : "contains (11 anchors)"
+    PAGE ||--o{ COMPONENT      : "renders (header, footer, lightbox, chat)"
+    PAGE ||--o{ SEO_ARTIFACT   : "describes (sitemap, robots, OG, JSON-LD)"
+    PAGE ||--|| STYLESHEET     : "links styles.css"
+    PAGE ||--o{ SCRIPT         : "loads i18n.js + script.js"
+    PAGE ||--o{ EXTERNAL       : "calls (fonts, GA4, WhatsApp, AI iframe)"
+    SECTION ||--o{ CONTENT_BLOCK : "holds (tiers, FAQ, quotes, work)"
+    SECTION ||--o{ FORM         : "owns (#newsletter, #contact)"
+    SECTION ||--o{ CSS_BLOCK    : "styled by"
+    SECTION ||--o{ I18N_KEY     : "bound by data-i18n"
+    CONTENT_BLOCK ||--o{ IMAGE_ASSET : "shows screenshots"
+    COMPONENT ||--o{ IMAGE_ASSET : "brand mark / favicon"
+    FORM ||--|| API_ENDPOINT    : "POST /api/subscribe|contact"
+    STYLESHEET ||--o{ CSS_BLOCK : "20 comment-delimited blocks"
+    STYLESHEET ||--o{ DESIGN_TOKEN : "38 :root variables"
+    DESIGN_TOKEN ||--o{ FONT    : "--font-display / --font-sans"
+    EXTERNAL ||--o{ FONT        : "Google Fonts CDN serves"
+    SCRIPT ||--o{ BEHAVIOUR_UNIT : "nav, reveal, lightbox, forms"
+    BEHAVIOUR_UNIT ||--o{ I18N_KEY : "spT(key, english)"
+    BEHAVIOUR_UNIT ||--|| EXTERNAL : "lazy AI iframe"
+    SCRIPT ||--o{ API_ENDPOINT  : "fetch() postJSON()"
+    SERVER ||--o{ API_ENDPOINT  : "routes + guards internal paths"
+    API_ENDPOINT ||--o{ DATA_STORE : "appends CSV rows"
+    KNOWLEDGE_BASE ||--|| EXTERNAL : "feeds ai.prostudio.my"
+
+    PAGE {
+        string page_id PK
+        string route "/, /privacy.html, 404"
+        string file "index 954ln · privacy 119ln · 404 31ln"
+        string links "styles.css · i18n.js · script.js"
+        string lang "en default · ms optional"
+    }
+    SECTION {
+        string section_id PK "anchor"
+        string page_id FK
+        string anchors "hero…contact"
+        number count 11
+        number i18n_keys 223
+    }
+    CONTENT_BLOCK {
+        string block_id PK
+        string section_id FK
+        string tiers "build x3 · care x3"
+        string faq 8
+        string quotes 3
+    }
+    FORM {
+        string form_id PK
+        string section_id FK
+        string subscribeForm "#newsletter"
+        string contactForm "#contact"
+    }
+    COMPONENT {
+        string component_id PK
+        string page_id FK
+        string header_footer "…sticky CTA"
+        string lightbox "work previews"
+        string ai_widget "iframe"
+    }
+    SEO_ARTIFACT {
+        string artifact_id PK
+        string page_id FK
+        string sitemap "2 URLs"
+        string robots "blocks /docs /data"
+        string schema "4 x JSON-LD"
+    }
+    STYLESHEET {
+        string css_id PK "styles.css"
+        number lines 976
+    }
+    CSS_BLOCK {
+        string block_id PK
+        string css_id FK
+        number blocks 20
+        string queries "1040/940/760 · reduced-motion"
+    }
+    DESIGN_TOKEN {
+        string token PK ":root"
+        string css_id FK
+        number count 38
+        string primary "#0f3460"
+        string accent "#0d9488"
+    }
+    FONT {
+        string family PK
+        string display "Fraunces"
+        string body "Inter"
+        string host "fonts.googleapis.com"
+    }
+    IMAGE_ASSET {
+        string asset_id PK "path"
+        string logo "studio-pro-logo.png"
+        string social "og-image.png"
+        string work "work/*.png x6 1440x1080"
+    }
+    SCRIPT {
+        string script_id PK "file"
+        number script_js 358
+        number i18n_js 372
+        string gtag "G-NYL7EBP45F"
+    }
+    BEHAVIOUR_UNIT {
+        string unit_id PK
+        string script_id FK
+        string units "nav · reveal · lightbox · sticky"
+        string forms "postJSON()"
+    }
+    I18N_KEY {
+        string key PK "nav.why"
+        number ms_overrides 181
+        string storage "localStorage sp.lang"
+    }
+    EXTERNAL {
+        string service PK
+        string google_fonts "Fraunces + Inter"
+        string ga4 "G-NYL7EBP45F"
+        string whatsapp "wa.me/60138699933"
+        string ai_chat "ai.prostudio.my/?embed=1"
+    }
+    SERVER {
+        string server_id PK "server.mjs"
+        number lines 338
+        string listen "PORT || 8080"
+        string guards "isInternalPath()"
+    }
+    API_ENDPOINT {
+        string path PK "POST route"
+        string subscribe "/api/subscribe"
+        string contact "/api/contact"
+        number max_body 32768
+    }
+    DATA_STORE {
+        string file PK "data/*.csv"
+        string subscribers "timestamp,name,email,source"
+        string enquiries "timestamp,name,email,phone,message"
+    }
+    KNOWLEDGE_BASE {
+        string kb_id PK "knowledge.json"
+        number size_kb 11.7
+        string used_by "ai.prostudio.my"
+    }
