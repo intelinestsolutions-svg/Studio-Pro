@@ -11,9 +11,9 @@
   --faint:     #64748b;
   --line:      #e0e6ed;
   --line-2:    #cbd5e1;
-  --bg:        #ffffff;
-  --soft:      #f5f8fa;
-  --soft-2:    #edf2f7;
+  --bg:        #fbfcfe;      /* page base — a hair off-white so white cards read as raised */
+  --soft:      #f4f7fb;
+  --soft-2:    #eaeff6;
   --primary:   #0f3460;      /* dark blue - main brand */
   --primary-hi: #164a8a;     /* hover */
   --primary-deep: #0a2444;   /* active/pressed */
@@ -93,7 +93,7 @@ button { font: inherit; }
    ========================================================= */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(255,255,255,.82);
+  background: rgba(251,252,254,.86);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
@@ -112,14 +112,23 @@ button { font: inherit; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; text-decoration: none; }
 .brand:hover { text-decoration: none; }
-.brand-mark { border-radius: 9px; }
-.brand-name { font-size: 1.16rem; letter-spacing: -.02em; }
-.brand-name span { color: var(--primary); }
+.brand-mark { border-radius: 9px; flex: none; }
+/* 1.2rem bold = 19.2px, which clears the WCAG large-text threshold (18.66px
+   bold). That lets ONE accent colour be used in both the header and the
+   footer: teal measures 3.65:1 on the light header and 5.0:1 on the dark
+   footer, so the wordmark is identical in both places and still accessible.
+   No single colour can do this at normal-text weight — 4.5:1 is impossible on
+   a light and a dark background at the same time. */
+.brand-name { font-size: 1.2rem; letter-spacing: -.02em; }
+.brand-name span { color: var(--accent); }
 
 .nav { display: flex; align-items: center; gap: 30px; }
 .nav > a {
   color: var(--ink); font-size: .95rem; font-weight: 500;
   text-decoration: none; position: relative; padding: 4px 0;
+  /* Never let a link wrap: a wrapped pill loses its shape and the 999px
+     radius turns it into a blob. */
+  white-space: nowrap; flex: none;
 }
 .nav > a:not(.nav-cta)::after {
   content: ""; position: absolute; left: 0; right: 100%; bottom: -2px;
@@ -127,12 +136,16 @@ button { font: inherit; }
   transition: right .25s var(--ease);
 }
 .nav > a:not(.nav-cta):hover::after { right: 0; }
-.nav-cta {
+/* The CTA is also a `.nav > a`, and `.nav > a` (0-1-1) outranks `.nav-cta`
+   (0-1-0). Scope it as `.nav > a.nav-cta` so the pill keeps its padding and
+   weight instead of inheriting the flat link styling. */
+.nav > a.nav-cta {
   background: var(--ink); color: #fff !important;
   padding: 10px 20px; border-radius: 999px; font-weight: 600;
-  transition: background-color .2s ease, transform .2s ease;
+  box-shadow: 0 6px 18px rgba(11,18,32,.22);
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
-.nav-cta:hover { background: #1b2740; text-decoration: none; transform: translateY(-1px); }
+.nav > a.nav-cta:hover { background: #1b2740; text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(11,18,32,.28); }
 
 /* ---------- Language toggle ---------- */
 .lang { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; font-size: .82rem; font-weight: 700; letter-spacing: .03em; }
@@ -151,7 +164,10 @@ button { font: inherit; }
   width: 46px; height: 44px; padding: 0 11px;
   background: #fff; border: 1px solid var(--line-2); border-radius: 11px; cursor: pointer;
 }
-.nav-toggle span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .22s ease, opacity .22s ease; }
+/* width:100% is required — the toggle is a column flex with align-items:center,
+   so these empty spans would otherwise collapse to zero width and the button
+   would render blank. */
+.nav-toggle span { display: block; width: 100%; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .22s ease, opacity .22s ease; }
 
 /* =========================================================
    BUTTONS
@@ -184,16 +200,17 @@ button { font: inherit; }
    ========================================================= */
 .hero {
   position: relative; overflow: hidden;
-  padding: clamp(56px, 7vw, 88px) 0 34px;
+  padding: clamp(56px, 7vw, 88px) 0 clamp(48px, 6vw, 74px);
   background:
-    radial-gradient(780px 420px at 94% -18%, rgba(13,148,136,.16) 0%, rgba(13,148,136,0) 60%),
-    radial-gradient(900px 470px at 86% -6%, rgba(255,200,0,.20) 0%, rgba(255,200,0,0) 62%),
-    radial-gradient(720px 460px at -10% 6%, rgba(31,95,208,.11) 0%, rgba(31,95,208,0) 60%),
-    linear-gradient(180deg, #f8fbff 0%, #ffffff 76%);
+    radial-gradient(780px 420px at 94% -18%, rgba(13,148,136,.20) 0%, rgba(13,148,136,0) 60%),
+    radial-gradient(900px 470px at 86% -6%, rgba(255,200,0,.24) 0%, rgba(255,200,0,0) 62%),
+    radial-gradient(720px 460px at -10% 6%, rgba(31,95,208,.16) 0%, rgba(31,95,208,0) 60%),
+    linear-gradient(180deg, #eef4fb 0%, #f7fafd 52%, #fbfcfe 100%);
+  border-bottom: 1px solid var(--line);
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(15,52,96,.12) 1px, transparent 1.6px);
+  background-image: radial-gradient(rgba(15,52,96,.16) 1px, transparent 1.6px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(720px 420px at 82% 4%, #000 0%, transparent 72%);
   mask-image: radial-gradient(720px 420px at 82% 4%, #000 0%, transparent 72%);
@@ -310,8 +327,8 @@ button { font: inherit; }
 /* =========================================================
    SECTIONS
    ========================================================= */
-.section { padding: clamp(72px, 8.5vw, 116px) 0; }
-.section-soft { background: linear-gradient(180deg, #f7fafc 0%, #eef3f9 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section { padding: clamp(72px, 8.5vw, 116px) 0; background: #fff; }
+.section-soft { background: linear-gradient(180deg, #f2f6fb 0%, #e8eef7 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-head { max-width: 46rem; margin-bottom: clamp(40px, 5vw, 58px); }
 .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 .section-head h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); margin-bottom: 18px; }
@@ -441,7 +458,7 @@ button { font: inherit; }
 
 /* ---------- Pricing in context ---------- */
 .compare-band {
-  background: linear-gradient(180deg, #fffdf5, #fbf8ec);
+  background: linear-gradient(180deg, #fdf9ea, #f6f0dd);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -697,7 +714,10 @@ button { font: inherit; }
   align-items: center;
   gap: 9px;
   padding: 11px 18px 11px 13px;
-  color: #fff;
+  /* Dark ink on WhatsApp green measures ~7:1 — the brand's white-on-green
+     fails WCAG AA (2.33:1). The shadow is gone with it: it only existed to
+     fake contrast under white text. */
+  color: var(--ink);
   background: #25D366;
   border-radius: 999px;
   box-shadow: 0 2px 6px rgba(11,18,32,.18), 0 12px 28px rgba(11,18,32,.24);
@@ -706,7 +726,6 @@ button { font: inherit; }
   letter-spacing: .01em;
   line-height: 1;
   text-decoration: none;
-  text-shadow: 0 1px 1px rgba(11,18,32,.22);
   animation: wppIn .3s var(--ease) .5s both;
   transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, bottom .25s var(--ease);
 }
@@ -718,14 +737,15 @@ button { font: inherit; }
 }
 .whatsapp-float:active { transform: translateY(0); background: #17A34E; }
 .whatsapp-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-/* white glyph on a white disc: keeps the mark legible at small sizes */
+/* ink disc + white glyph: pairs with the dark label text and keeps the mark
+   legible against the green pill */
 .whatsapp-float svg {
   width: 26px; height: 26px; flex: none;
   padding: 5px; border-radius: 50%;
-  background: #fff; color: #25D366; fill: currentColor;
-  box-shadow: inset 0 0 0 1px rgba(11,18,32,.06);
+  background: var(--ink); color: #fff; fill: currentColor;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.10);
 }
-.whatsapp-float:hover svg { color: #1EBE5A; }
+.whatsapp-float:hover svg { color: #1EBE5A; background: #fff; }
 .whatsapp-float span { white-space: nowrap; }
 @keyframes wppIn {
   from { opacity: 0; transform: translateY(20px); }
@@ -804,9 +824,8 @@ button { font: inherit; }
 }
 .site-footer > .container { position: relative; z-index: 1; }
 .site-footer .brand { color: #fff; }
-/* Same two-tone wordmark as the header (ink + brand accent), adapted for the
-   dark background: light base + teal accent, both readable on --grad-ink. */
-.site-footer .brand-name span { color: var(--accent); }
+/* No wordmark override: the header and footer share the exact same wordmark
+   (ink/white base + teal accent), so the two logos read consistently. */
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
 .footer-brand p { margin-top: 16px; color: rgba(224,232,244,.72); font-size: .93rem; }
 .footer-note { margin-top: 10px !important; font-family: var(--font-display); font-size: 1rem !important; color: #fff !important; }
@@ -944,6 +963,46 @@ button { font: inherit; }
   .float-rank { right: -8px; }
   .newsletter-card::before { top: -180px; right: -160px; }
 }
+/* =========================================================
+   HEADER — medium screens
+   The full nav needs ~899px of viewport (brand 137 + nav 590 + lang 76 +
+   gaps). Below that the nav links were being squeezed by flex-shrink, which
+   wrapped "Get a quote" onto three lines inside a 999px-radius pill — a black
+   blob. The drawer therefore takes over at 960px, comfortably above the point
+   where the inline nav stops fitting.
+   ========================================================= */
+@media (max-width: 960px) {
+  .nav-toggle { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .nav {
+    position: absolute; top: 74px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #fff; border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-md); padding: 10px 16px 18px;
+    display: none;
+  }
+  .nav.open { display: flex; }
+  .nav > a { padding: 15px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+  .nav > a:not(.nav-cta)::after { display: none; }
+  .nav > a:last-child { border-bottom: none; }
+  /* justify-content, not text-align: the drawer link is a flex container, so
+     text-align would not centre the label within the full-width bar */
+  .nav > a.nav-cta { text-align: center; justify-content: center; margin-top: 12px; white-space: normal; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+/* Narrow phones: the brand, language switch and menu button must all fit in
+   280px of content. The logo mark shrinks a little and the language switch is
+   grouped with the menu button on the right, which frees the space the
+   wordmark now needs. */
+@media (max-width: 420px) {
+  .header-inner { gap: 6px; }
+  .brand { margin-right: auto; gap: 8px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .lang { margin-left: 0; }
+}
+
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
 
@@ -961,7 +1020,6 @@ button { font: inherit; }
   .compare-name { grid-column: 1; }
   .compare-price { grid-column: 2; text-align: right; font-size: 1.1rem; }
   .compare-what { grid-column: 1 / -1; }
-  .nav-toggle { display: flex; }
   .field-check input { width: 26px; height: 26px; margin-top: 1px; flex: none; }
   .field-check label { padding: 9px 0; min-height: 44px; }
   /* inline links in body copy need a comfortable tap area too */
@@ -969,21 +1027,6 @@ button { font: inherit; }
     display: inline-block; padding: 7px 0; min-height: 44px; line-height: 30px;
   }
   .field-check label a { padding: 9px 2px; min-height: 44px; line-height: 26px; vertical-align: middle; }
-  .nav {
-    position: absolute; top: 74px; left: 0; right: 0;
-    flex-direction: column; align-items: stretch; gap: 0;
-    background: #fff; border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow-md); padding: 10px 16px 18px;
-    display: none;
-  }
-  .nav.open { display: flex; }
-  .nav > a { padding: 15px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
-  .nav > a:not(.nav-cta)::after { display: none; }
-  .nav > a:last-child { border-bottom: none; }
-  .nav-cta { text-align: center; margin-top: 12px; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   .feature-grid, .tier-grid, .work-grid, .quote-grid, .steps, .footer-grid, .field-row { grid-template-columns: 1fr; }
   .tier-featured { order: -1; }
@@ -1015,16 +1058,18 @@ button { font: inherit; }
    has requested reduced motion.
    ========================================================= */
 @media (prefers-reduced-motion: no-preference) {
-  .nav-cta,
+  /* The header CTA deliberately does NOT pulse. A looping halo around a button
+     in the sticky header draws the eye constantly and reads as an ad. The pulse
+     is kept for the in-page primary buttons where it signals the main action. */
   .sticky-cta a,
   .btn-primary {
     animation: ctaPulse 4s ease-in-out infinite;
   }
-  .nav-cta { box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.35); }
-  .sticky-cta a { box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.35); }
-  .btn-primary { box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.35); }
 }
+/* The pulse must keep each button's own drop shadow. Replacing box-shadow
+   outright swapped the soft shadow for a hard flat ring that read like a
+   stuck focus outline, so the shadow is carried through the keyframes. */
 @keyframes ctaPulse {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.35); }
-  50% { box-shadow: 0 0 0 6px rgba(15, 52, 96, 0.35); }
+  0%, 100% { box-shadow: 0 10px 24px rgba(15,52,96,.34), 0 0 0 2px rgba(15,52,96,.16); }
+  50%      { box-shadow: 0 14px 30px rgba(15,52,96,.42), 0 0 0 7px rgba(15,52,96,.05); }
 }
