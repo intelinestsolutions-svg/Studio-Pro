@@ -36,7 +36,7 @@ browser — everything renders, but the newsletter and contact forms need the se
 | `knowledge.json` | Reusable studio/offer/FAQ knowledge base for the AI assistant *(internal)* |
 | `docs/erd.html` | Interactive entity-relationship diagram of the whole site — open it in a browser |
 | `docs/erd.mmd` | The same ERD as Mermaid source (for editors/GitHub rendering) |
-| `erm/agent.js`, `erm/agent-knowledge.js` | Standalone browser sales agent for `erm.prostudio.my` *(not used by this site)* |
+| `crm/agent.js`, `crm/agent-knowledge.js` | Standalone browser sales agent for `crm.prostudio.my` *(not used by this site)* |
 | `privacy.html` | PDPA-aligned privacy policy |
 | `404.html` | Friendly not-found page |
 | `robots.txt`, `sitemap.xml` | SEO basics |
@@ -141,7 +141,7 @@ but the safest thing is to **not upload them** to the public web root:
 - `knowledge.json` — knowledge base for the AI assistant (served by `ai.prostudio.my`)
 - `README.md` — this file
 - `docs/` — internal notes, plus `erd.html` / `erd.mmd` (the site map diagram)
-- `erm/` — standalone sales agent for `erm.prostudio.my` (its own deploy)
+- `crm/` — standalone sales agent for `crm.prostudio.my` (its own deploy)
 - `server.mjs` — server code (only upload if you run the Node API on the host)
 - `package.json` — Node metadata for the server
 - `data/` — newsletter and enquiry CSVs (contains personal data)

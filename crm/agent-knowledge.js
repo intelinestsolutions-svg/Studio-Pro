@@ -6,7 +6,7 @@
 export const PRODUCT = {
   name: 'Studio Pro ERM',
   tagline: 'One system for HR, Payroll, Accounting, CRM and Rental.',
-  url: 'https://erm.prostudio.my',
+  url: 'https://crm.prostudio.my',
   vendor: 'Studio Pro',
   vendorUrl: 'https://prostudio.my',
   whatsapp: '60138699933',
@@ -156,7 +156,7 @@ export const OBJECTIONS = [
     id: 'trust',
     match: ['who are you', 'company', 'trust', 'legit', 'scam', 'reference', 'review', 'studio pro'],
     reply:
-      'Studio Pro is a web design and software studio based in Kota Kinabalu, Sabah (prostudio.my). We have been building websites and business systems for local companies since our founding, and the ERM runs live at erm.prostudio.my. You are welcome to visit us or book a demo before paying anything.',
+      'Studio Pro is a web design and software studio based in Kota Kinabalu, Sabah (prostudio.my). We have been building websites and business systems for local companies since our founding, and the ERM runs live at crm.prostudio.my. You are welcome to visit us or book a demo before paying anything.',
     followUp: 'Would you like me to arrange a demo?',
   },
   {
@@ -170,7 +170,7 @@ export const OBJECTIONS = [
     id: 'design',
     match: ['design', 'figma', 'prototype', 'mockup', 'ui', 'look like', 'screenshot', 'demo'],
     reply:
-      'You can see the interface live at erm.prostudio.my — it is a clean, modern dashboard rather than a 1990s accounting screen. Login is admin / admin123 on the demo so you can click through HR, Payroll, Accounting, CRM and Rental yourself, with sample data loaded.',
+      'You can see the interface live at crm.prostudio.my — it is a clean, modern dashboard rather than a 1990s accounting screen. Login is admin / admin123 on the demo so you can click through HR, Payroll, Accounting, CRM and Rental yourself, with sample data loaded.',
     followUp: 'Want me to book a 30-minute guided walkthrough instead?',
   },
   {
@@ -198,7 +198,7 @@ export const OBJECTIONS = [
     id: 'hosting',
     match: ['host', 'hosting', 'server', 'cloud', 'on premise', 'saas', 'internet'],
     reply:
-      'Two options. We host it for you at your own address like erm.yourcompany.com, or you run it on your own server (a small VPS is enough) so your data never leaves your premises. Same software either way.',
+      'Two options. We host it for you at your own address like crm.yourcompany.com, or you run it on your own server (a small VPS is enough) so your data never leaves your premises. Same software either way.',
     followUp: 'Do you have a preference for where your data lives?',
   },
 ];
