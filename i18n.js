@@ -234,7 +234,8 @@
     'lb.open': 'Buka laman ↗',
     'aiw.label': 'Tanya AI kami',
 
-    /* Document meta */
+    /* Document meta — the fallback title/description for any page that has no
+       data-i18n-title / data-i18n-desc override (index.html and 404.html). */
     'doc.title': 'Studio Pro — Reka Bentuk & Pembangunan Web di Kota Kinabalu, Sabah',
     'doc.desc': 'Studio Pro membina laman web tersuai yang pantas untuk perniagaan di Kota Kinabalu — kemudian memastikannya selamat, dikemas kini dan mudah ditemui dalam carian dengan Pelan Penjagaan bulanan. Satu pembina, satu harga tetap, sokongan sebenar.',
 
@@ -274,6 +275,12 @@
     'form.sending': 'Sedang menghantar…',
     'form.sent': 'Terima kasih — pertanyaan anda diterima. Kami balas dalam satu hari bekerja.',
     'form.contactUnreachable': 'Kami tidak dapat menghubungi pelayan. Sila e-mel sales@prostudio.my atau WhatsApp 013-869 9933.',
+
+    /* 404 page */
+    'nf.eyebrow': 'Ralat 404',
+    'nf.title': 'Halaman ini tidak dijumpai.',
+    'nf.sub': 'Pautan mungkin rosak atau halaman sudah berpindah. Mari kita kembalikan anda ke landasan.',
+    'nf.back': 'Kembali ke laman utama',
 
     'ct.map': 'Lihat di Google Maps',
     'ct.whatsapp': 'Sembang di WhatsApp',

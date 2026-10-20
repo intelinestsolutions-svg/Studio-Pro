@@ -38,7 +38,6 @@
   --shadow-sm: 0 1px 2px rgba(11,18,32,.05), 0 8px 24px rgba(11,18,32,.05);
   --shadow-md: 0 20px 46px rgba(11,18,32,.10);
   --shadow-lg: 0 36px 84px rgba(11,18,32,.16);
-  --ring-primary: 0 0 0 4px rgba(15,52,96,.14);
 
   --max: 1180px;
   --gutter: 24px;
@@ -104,6 +103,9 @@ button { font: inherit; }
   border-bottom-color: var(--line);
   box-shadow: 0 6px 24px rgba(11,18,32,.05);
 }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background: #fff; }
+}
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
   min-height: 74px; gap: 24px;
@@ -139,14 +141,14 @@ button { font: inherit; }
   padding: 5px 7px; border-radius: 8px;
   transition: color .18s ease, background-color .18s ease;
 }
-.lang-btn:hover { color: var(--ink); background: var(--soft); }
-.lang-btn.is-active { color: var(--ink); }
+.lang-btn:hover { color: var(--accent-deep); background: var(--soft); }
+.lang-btn.is-active { color: var(--accent-deep); }
 .lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .lang-sep { color: var(--line-2); }
 
 .nav-toggle {
   display: none; flex-direction: column; justify-content: center; gap: 5px;
-  width: 46px; height: 42px; padding: 0 11px;
+  width: 46px; height: 44px; padding: 0 11px;
   background: #fff; border: 1px solid var(--line-2); border-radius: 11px; cursor: pointer;
 }
 .nav-toggle span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .22s ease, opacity .22s ease; }
@@ -167,7 +169,8 @@ button { font: inherit; }
 .btn svg { transition: transform .2s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
 .btn-primary { background: var(--grad-brand); color: #fff; box-shadow: 0 10px 24px rgba(15,52,96,.34); }
-.btn-primary:hover { background: var(--grad-brand); box-shadow: 0 14px 30px rgba(15,52,96,.44); filter: saturate(1.06) brightness(1.05); }
+.btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hi) 58%, var(--accent) 132%); }
+.btn-primary:hover { background: linear-gradient(135deg, var(--primary-hi) 0%, var(--accent-hi) 120%); box-shadow: 0 14px 30px rgba(15,52,96,.44); }
 .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line-2); box-shadow: var(--shadow-xs); }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
 .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary); }
@@ -197,9 +200,12 @@ button { font: inherit; }
 }
 .hero > .container { position: relative; z-index: 1; }
 .hero-grid {
-  display: grid; grid-template-columns: 1.02fr .98fr;
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
   gap: clamp(36px, 5vw, 68px); align-items: center;
 }
+/* text column: allowed to shrink below its content width so the hero never
+   overflows on narrow screens (the visual column keeps its own min-width) */
+.hero-copy { min-width: 0; position: relative; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 9px;
   text-transform: uppercase; letter-spacing: .13em;
@@ -255,6 +261,7 @@ button { font: inherit; }
 .mini-line.w90 { width: 90%; background: #dfe6f0; height: 15px; }
 .mini-line.w70 { width: 70%; background: #dfe6f0; height: 15px; }
 .mini-line.w100 { width: 100%; }
+.mini-line.soft { background: #eef2f7; }
 .mini-line.w60 { width: 60%; }
 .mini-cta { width: 108px; height: 30px; border-radius: 999px; background: var(--ink); margin-top: 6px; }
 .mini-art {
@@ -551,7 +558,7 @@ button { font: inherit; }
    ========================================================= */
 .newsletter { background: linear-gradient(180deg, #ffffff, #fbfcfe); }
 .newsletter-card {
-  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 60px);
   align-items: center;
   border: 1.5px solid transparent;
   background:
@@ -599,6 +606,10 @@ button { font: inherit; }
 .field input:focus, .field textarea:focus {
   outline: none; border-color: var(--primary);
   box-shadow: 0 0 0 4px rgba(15,52,96,.13);
+}
+/* keyboard focus must stay visible even when the mouse focus style is on */
+.field input:focus-visible, .field textarea:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
 }
 .field input.invalid, .field textarea.invalid { border-color: var(--bad); box-shadow: 0 0 0 4px rgba(208,67,58,.11); }
 
@@ -684,25 +695,37 @@ button { font: inherit; }
   bottom: 100px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  background: #fff;
-  border: 1px solid var(--line);
+  gap: 9px;
+  padding: 11px 18px 11px 13px;
+  color: #fff;
+  background: #25D366;
   border-radius: 999px;
-  box-shadow: var(--shadow-md);
-  text-decoration: none;
-  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(11,18,32,.18), 0 12px 28px rgba(11,18,32,.24);
   font-size: .88rem;
   font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1;
+  text-decoration: none;
+  text-shadow: 0 1px 1px rgba(11,18,32,.22);
   animation: wppIn .3s var(--ease) .5s both;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, bottom .25s var(--ease);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, bottom .25s var(--ease);
 }
 .whatsapp-float:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--line-2);
+  background: #1EBE5A;
+  box-shadow: 0 3px 8px rgba(11,18,32,.20), 0 16px 34px rgba(11,18,32,.30);
+  text-decoration: none;
 }
-.whatsapp-float svg { width: 22px; height: 22px; color: #25D366; flex: none; }
+.whatsapp-float:active { transform: translateY(0); background: #17A34E; }
+.whatsapp-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* white glyph on a white disc: keeps the mark legible at small sizes */
+.whatsapp-float svg {
+  width: 26px; height: 26px; flex: none;
+  padding: 5px; border-radius: 50%;
+  background: #fff; color: #25D366; fill: currentColor;
+  box-shadow: inset 0 0 0 1px rgba(11,18,32,.06);
+}
+.whatsapp-float:hover svg { color: #1EBE5A; }
 .whatsapp-float span { white-space: nowrap; }
 @keyframes wppIn {
   from { opacity: 0; transform: translateY(20px); }
@@ -747,6 +770,13 @@ button { font: inherit; }
 .contact-list strong { display: block; font-family: var(--font-sans); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin-bottom: 1px; }
 .contact-list a, .contact-plain { font-size: 1.06rem; color: var(--ink); font-weight: 500; }
 .contact-plain { display: inline-block; }
+/* location row: place name + a quiet "view on Google Maps" affordance */
+.contact-maplink {
+  display: block; margin-top: 3px;
+  font-size: .8rem; font-weight: 600; color: var(--accent-deep);
+}
+.contact-list a:hover .contact-maplink { text-decoration: underline; }
+.contact-list a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .contact-form {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
   padding: 34px 32px; box-shadow: var(--shadow-md);
@@ -760,6 +790,8 @@ button { font: inherit; }
   background: var(--grad-ink);
   border-top: 0; padding: 64px 0 30px;
   color: rgba(224,232,244,.74);
+  /* keep the floating WhatsApp / AI controls clear of the footer links */
+  padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
 }
 .site-footer::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
@@ -772,7 +804,9 @@ button { font: inherit; }
 }
 .site-footer > .container { position: relative; z-index: 1; }
 .site-footer .brand { color: #fff; }
-.site-footer .brand-name span { color: #5eead4; }
+/* Same two-tone wordmark as the header (ink + brand accent), adapted for the
+   dark background: light base + teal accent, both readable on --grad-ink. */
+.site-footer .brand-name span { color: var(--accent); }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
 .footer-brand p { margin-top: 16px; color: rgba(224,232,244,.72); font-size: .93rem; }
 .footer-note { margin-top: 10px !important; font-family: var(--font-display); font-size: 1rem !important; color: #fff !important; }
@@ -835,7 +869,7 @@ button { font: inherit; }
   box-shadow: 0 10px 26px rgba(15,52,96,.42);
   transition: transform .2s var(--ease), box-shadow .2s ease;
 }
-.aiw-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(15,52,96,.52); }
+.aiw-fab:hover { transform: translateY(-2px); background: linear-gradient(135deg, var(--primary-hi), var(--accent)); box-shadow: 0 16px 34px rgba(15,52,96,.52); }
 .aiw-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .aiw-fab svg { width: 26px; height: 26px; }
 .aiw-panel {
@@ -878,6 +912,8 @@ button { font: inherit; }
 .prose p, .prose li { color: var(--text); margin-bottom: 12px; }
 .prose ul { list-style: disc; padding-left: 22px; }
 .prose a { font-weight: 600; }
+/* 404 page: centred message with room to breathe between header and footer */
+.section-nf { padding: clamp(72px, 12vh, 140px) 0 clamp(80px, 14vh, 160px); }
 
 /* =========================================================
    REVEAL ANIMATION
@@ -911,12 +947,14 @@ button { font: inherit; }
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
 
-  /* Mobile touch fixes */
+  /* Mobile touch fixes — everything interactive clears 44×44 CSS px (WCAG 2.5.5) */
   .field input, .field textarea { font-size: 16px; } /* prevents iOS Safari auto-zoom on focus */
-  .faq-item summary { padding: 12px 0; }            /* bigger tap target for accordions */
-  .footer-nav a { padding: 7px 0; display: inline-block; }
-  .lang-btn { padding: 8px 7px; }                   /* larger hit area, same visual weight */
-  .contact-list a { display: inline-block; padding: 4px 0; }
+  .faq-item summary { padding: 12px 0; min-height: 44px; }
+  .footer-nav a { padding: 9px 0; display: inline-block; min-height: 44px; }
+  .lang-btn { padding: 8px 9px; min-height: 44px; min-width: 44px; }
+  .contact-list a, .contact-plain { display: inline-block; padding: 5px 0; min-height: 44px; }
+  .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-toggle { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 
   .compare-row { grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 16px 20px; }
   .compare-head { display: none; }
@@ -924,6 +962,13 @@ button { font: inherit; }
   .compare-price { grid-column: 2; text-align: right; font-size: 1.1rem; }
   .compare-what { grid-column: 1 / -1; }
   .nav-toggle { display: flex; }
+  .field-check input { width: 26px; height: 26px; margin-top: 1px; flex: none; }
+  .field-check label { padding: 9px 0; min-height: 44px; }
+  /* inline links in body copy need a comfortable tap area too */
+  .section-sub a, .newsletter-copy a, .prose a, .faq-answer a, .footer-brand a, .footer-bottom a, .footer-nav a, .field-check label a {
+    display: inline-block; padding: 7px 0; min-height: 44px; line-height: 30px;
+  }
+  .field-check label a { padding: 9px 2px; min-height: 44px; line-height: 26px; vertical-align: middle; }
   .nav {
     position: absolute; top: 74px; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
@@ -932,7 +977,7 @@ button { font: inherit; }
     display: none;
   }
   .nav.open { display: flex; }
-  .nav > a { padding: 15px 10px; border-bottom: 1px solid var(--line); }
+  .nav > a { padding: 15px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
   .nav > a:not(.nav-cta)::after { display: none; }
   .nav > a:last-child { border-bottom: none; }
   .nav-cta { text-align: center; margin-top: 12px; }
@@ -945,6 +990,14 @@ button { font: inherit; }
   .trust-bar { gap: 16px; }
   .footer-bottom { flex-direction: column; }
   .subscribe-card, .contact-form { padding: 26px 22px; }
+  /* long button labels ("Subscribe to the newsletter") must be allowed to wrap on
+     phones — otherwise the nowrap label forces a min-width that overflows the card */
+  .subscribe-card .btn, .contact-form .btn, .sticky-cta .btn { white-space: normal; }
+  .btn { white-space: normal; }
+  /* narrow phones: the newsletter/contact cards were overflowing their padding box */
+  .newsletter-card { padding: 26px 22px; }
+  .newsletter-copy h2 { font-size: 1.6rem; }
+  .newsletter-copy > p { font-size: 1rem; }
   .float-card { display: none; }
   .aiw { right: 14px; bottom: 14px; }
   .aiw-label { display: none; }
@@ -954,4 +1007,24 @@ button { font: inherit; }
   /* When the sticky CTA bar is showing, lift the floating buttons above it */
   body.sticky-on .aiw { bottom: 88px; }
   body.sticky-on .whatsapp-float { bottom: 168px; }
+}
+
+/* =========================================================
+   SUBTLE PULSE GLOW for CTA elements
+   Respects prefers-reduced-motion — disabled if the user
+   has requested reduced motion.
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-cta,
+  .sticky-cta a,
+  .btn-primary {
+    animation: ctaPulse 4s ease-in-out infinite;
+  }
+  .nav-cta { box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.35); }
+  .sticky-cta a { box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.35); }
+  .btn-primary { box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.35); }
+}
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(15, 52, 96, 0.35); }
 }
