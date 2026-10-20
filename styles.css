@@ -11,7 +11,7 @@
   --faint:     #64748b;
   --line:      #e0e6ed;
   --line-2:    #cbd5e1;
-  --bg:        #fbfcfe;      /* page base — a hair off-white so white cards read as raised */
+  --bg:        var(--surface-2);  /* page base — a hair off-white so white cards read as raised */
   --soft:      #f4f7fb;
   --soft-2:    #eaeff6;
   --primary:   #0f3460;      /* dark blue - main brand */
@@ -38,6 +38,19 @@
   --shadow-sm: 0 1px 2px rgba(11,18,32,.05), 0 8px 24px rgba(11,18,32,.05);
   --shadow-md: 0 20px 46px rgba(11,18,32,.10);
   --shadow-lg: 0 36px 84px rgba(11,18,32,.16);
+
+  /* ---- Elevation system (light theme) ----
+     Three consistent depth levels shared by every card on the site, so
+     nothing sits flat and nothing floats. Change them here and the whole
+     site follows. */
+  --surface:    #ffffff;            /* raised card surface */
+  --surface-2:  #fbfcfe;            /* page base */
+  --border-soft:#e6ebf2;            /* hairline on cards */
+  --border-lift:#d5dde8;            /* hairline on hover */
+  --elev-1: 0 1px 2px rgba(11,18,32,.04), 0 2px 6px rgba(11,18,32,.035);
+  --elev-2: 0 2px 4px rgba(11,18,32,.04), 0 10px 24px rgba(11,18,32,.07);
+  --elev-3: 0 8px 18px rgba(11,18,32,.07), 0 26px 60px rgba(11,18,32,.13);
+  --lift:      -5px;                /* how far a card rises on hover */
 
   --max: 1180px;
   --gutter: 24px;
@@ -703,6 +716,116 @@ button { font: inherit; }
 }
 
 /* =========================================================
+   COMPONENT ELEVATION SYSTEM
+   One shared treatment for every card on the site. The base rules above
+   are fine individually, but they were not built as a set: some cards had
+   a hairline and no shadow, some a shadow and no border, and they all
+   lifted a different distance. These rules put them on one level so the
+   page reads as a single system.
+   ========================================================= */
+.feature,
+.tier,
+.steps li,
+.work-card,
+.quote {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--elev-1);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s ease;
+}
+.feature:hover,
+.tier:hover,
+.steps li:hover,
+.work-card:hover {
+  transform: translateY(var(--lift));
+  box-shadow: var(--elev-3);
+  border-color: var(--border-lift);
+}
+.quote:hover { border-color: var(--border-lift); box-shadow: var(--elev-2); }
+
+/* --- Feature cards: icon with a soft coloured glow --- */
+.feature { padding: 30px 26px 32px; }
+.feature-icon {
+  width: 54px; height: 54px; border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 10px 22px rgba(11,18,32,.10);
+  transition: transform .25s var(--ease), box-shadow .25s ease;
+}
+.feature:hover .feature-icon { transform: translateY(-2px) scale(1.04); }
+.feature-icon svg { width: 26px; height: 26px; }
+.feature h3 { font-size: 1.14rem; margin-bottom: 10px; }
+.feature p { font-size: .93rem; color: var(--muted); line-height: 1.62; }
+
+/* --- Care Plan tiers: give the featured plan real presence --- */
+.tier { padding: 34px 30px; }
+.tier-featured {
+  border-width: 1.5px;
+  box-shadow: 0 26px 60px rgba(15,52,96,.16), 0 4px 12px rgba(15,52,96,.06);
+}
+.tier-featured:hover { box-shadow: 0 34px 76px rgba(15,52,96,.22), 0 6px 16px rgba(15,52,96,.08); }
+.tier-price { font-size: 2.95rem; }
+.tier-badge {
+  top: -15px;
+  padding: 7px 16px;
+  box-shadow: 0 10px 22px rgba(15,52,96,.34);
+}
+
+/* --- Work cards: image zoom, gradient scrim, sliding action --- */
+.work-shot { border-bottom: 1px solid var(--border-soft); background: var(--soft-2); }
+.work-shot img { transition: transform .6s var(--ease); }
+.work-shot:hover img { transform: scale(1.06); }
+.work-shot::after {
+  background: linear-gradient(180deg, rgba(11,18,32,0) 42%, rgba(11,18,32,.45));
+}
+.work-open {
+  background: var(--surface); color: var(--ink);
+  box-shadow: var(--elev-2);
+  border: 1px solid var(--border-soft);
+}
+.work-body { padding: 24px 24px 26px; }
+.work-body h3 { font-size: 1.15rem; }
+.work-tag { background: var(--accent-bg); color: var(--accent-deep); }
+
+/* --- Process steps: a connected timeline --- */
+.steps { gap: 22px; }
+.steps li { padding: 30px 24px 32px; }
+.steps li::before {
+  content: ""; position: absolute; top: 53px; left: 100%; width: 22px; height: 2px;
+  background: linear-gradient(90deg, var(--line-2), var(--line-2));
+  opacity: .9;
+}
+.steps li:last-child::before { display: none; }
+.step-num {
+  width: 48px; height: 48px; border-radius: 15px;
+  box-shadow: 0 12px 24px rgba(15,52,96,.26), inset 0 0 0 1px rgba(255,255,255,.18);
+  font-size: 1.06rem;
+  transition: transform .25s var(--ease), box-shadow .25s ease;
+}
+.steps li:hover .step-num { transform: translateY(-2px) scale(1.04); box-shadow: 0 16px 30px rgba(15,52,96,.32); }
+
+/* --- Testimonials: larger mark, warmer stars --- */
+.quote { padding: 32px 30px; }
+.quote::before { top: -30px; right: 10px; font-size: 9rem; opacity: .06; }
+.stars { color: #d99b00; margin-bottom: 16px; }
+.quote blockquote { font-size: 1.04rem; line-height: 1.68; }
+
+/* --- Pricing comparison: readable rows --- */
+.compare-row { transition: background-color .18s ease; }
+.compare-row:not(.compare-head):not(:first-child):hover { background: #f7fafd; }
+.compare-us { background: #eaf1fa; box-shadow: inset 3px 0 0 var(--primary); }
+
+/* --- FAQ: an open item reads as active --- */
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border-soft);
+  box-shadow: var(--elev-1);
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.faq-item:hover { border-color: var(--border-lift); box-shadow: var(--elev-2); }
+.faq-item[open] { background: var(--surface); border-color: var(--border-lift); box-shadow: var(--elev-2); }
+.faq-item summary { transition: color .18s ease; }
+.faq-item summary:hover { color: var(--primary); }
+
+/* =========================================================
    WHATSAPP FLOAT
    ========================================================= */
 .whatsapp-float {
@@ -956,6 +1079,13 @@ button { font: inherit; }
   .tier-grid, .work-grid, .quote-grid { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
 }
+
+/* Two-up steps: the connector must only join 1→2 and 3→4. On the second
+   item of each row it would point into empty space, so it is hidden there.
+   (Below 760px the steps stack and use a vertical spine instead.) */
+@media (min-width: 761px) and (max-width: 1040px) {
+  .steps li:nth-child(2n)::before { display: none; }
+}
 @media (max-width: 940px) {
   .hero-grid, .newsletter-card, .contact-grid { grid-template-columns: 1fr; }
   .hero-visual { order: -1; max-width: 520px; margin: 0 auto; }
@@ -1032,6 +1162,22 @@ button { font: inherit; }
 
   .feature-grid, .tier-grid, .work-grid, .quote-grid, .steps, .footer-grid, .field-row { grid-template-columns: 1fr; }
   .tier-featured { order: -1; }
+  /* the process timeline is horizontal on desktop; stacked, the connector
+     line would point at nothing, so it is replaced by a vertical spine */
+  .steps { gap: 16px; }
+  .steps li { padding: 26px 24px 28px 68px; }
+  .step-num { position: absolute; left: 24px; top: 26px; margin-bottom: 0; }
+  .steps li::before {
+    top: 74px; bottom: -16px; left: 47px; width: 2px; height: auto;
+    background: linear-gradient(180deg, var(--line-2), var(--line-2));
+  }
+  .steps li:last-child::before { display: none; }
+  /* tighter cards on a phone */
+  .feature { padding: 26px 22px 28px; }
+  .tier { padding: 28px 24px; }
+  .quote { padding: 28px 24px; }
+  .work-body { padding: 20px 20px 22px; }
+  .tier-price { font-size: 2.6rem; }
   .trust-bar { gap: 16px; }
   .footer-bottom { flex-direction: column; }
   .subscribe-card, .contact-form { padding: 26px 22px; }
