@@ -18,7 +18,7 @@
     'nav.care': 'Pelan Penjagaan',
     'nav.work': 'Hasil Kerja',
     'nav.news': 'Buletin',
-    'nav.cta': 'Dapatkan sebut harga',
+    'nav.cta': 'Sebut harga',
 
     'hero.eyebrow': 'Studio reka bentuk web · Kota Kinabalu, Sabah',
     'hero.title': 'Laman web yang terlihat profesional — dan benar-benar dapat memikat pelanggan.',
@@ -285,6 +285,20 @@
     'ct.map': 'Lihat di Google Maps',
     'ct.whatsapp': 'Sembang di WhatsApp',
     'ct.cta': 'Dapatkan sebut harga percuma',
+    'ct.whatsapp.aria': 'Sembang di WhatsApp',
+    'wk.aria1': 'Lihat laman utama Danis Aquaculture',
+    'wk.aria2': 'Lihat laman utama Sabah Buskers',
+    'wk.aria3': 'Lihat laman utama ZZ Beauty',
+    'wk.aria4': 'Lihat laman utama ProArt Solutions',
+    'wk.aria5': 'Lihat laman utama Buskers Marketplace',
+    'wk.aria6': 'Lihat laman utama Buskers Apps',
+    'aiw.fab.aria': 'Buka sembang AI Studio Pro',
+    'aiw.close.aria': 'Tutup sembang',
+    'lt.close.aria': 'Tutup pratonton',
+    'nav.toggle.aria': 'Buka/tutup menu',
+    'stars.aria': '5 daripada 5',
+    'trust.aria': 'Dipercayai oleh perniagaan tempatan',
+    'compare.aria': 'Bagaimana harga kami dibandingkan dengan pasaran tempatan',
 
     'faq.eyebrow': 'Soalan lazim',
     'faq.title': 'Semua yang anda perlu tahu',
@@ -323,6 +337,14 @@
     el.setAttribute('data-i18n-ph-en', el.getAttribute('placeholder') || '');
   });
 
+  /* aria-label needs translating too. A hard-coded English aria-label that
+     sits on top of a translated visible label makes the accessible name
+     disagree with what the visitor can see (axe: label-content-name-mismatch). */
+  var ariaNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-aria]'));
+  ariaNodes.forEach(function (el) {
+    el.setAttribute('data-i18n-aria-en', el.getAttribute('aria-label') || '');
+  });
+
   /* ---------- Apply a language ---------- */
   function apply(lang) {
     var isMs = lang === 'ms';
@@ -337,6 +359,12 @@
       var key = el.getAttribute('data-i18n-ph');
       var en = el.getAttribute('data-i18n-ph-en');
       el.setAttribute('placeholder', isMs && MS[key] != null ? MS[key] : en);
+    });
+
+    ariaNodes.forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      var en = el.getAttribute('data-i18n-aria-en');
+      el.setAttribute('aria-label', isMs && MS[key] != null ? MS[key] : en);
     });
 
     // Document language + meta (with optional per-page override via data-i18n-title / data-i18n-desc)

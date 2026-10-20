@@ -965,13 +965,15 @@ button { font: inherit; }
 }
 /* =========================================================
    HEADER — medium screens
-   The full nav needs ~899px of viewport (brand 137 + nav 590 + lang 76 +
-   gaps). Below that the nav links were being squeezed by flex-shrink, which
-   wrapped "Get a quote" onto three lines inside a 999px-radius pill — a black
-   blob. The drawer therefore takes over at 960px, comfortably above the point
-   where the inline nav stops fitting.
+   The full nav needs ~899px of viewport in English and ~1005px in Malay
+   (Malay labels are longer), once the brand (137) + nav + language switch
+   (76) + gaps are added. Below that the nav links were being squeezed by
+   flex-shrink, which wrapped "Get a quote" onto three lines inside a
+   999px-radius pill — a black blob — and in Malay the row overflowed the
+   screen entirely. The drawer therefore takes over at 1080px, comfortably
+   above the point where the longest translation stops fitting.
    ========================================================= */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .nav-toggle { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
   .nav {
     position: absolute; top: 74px; left: 0; right: 0;
