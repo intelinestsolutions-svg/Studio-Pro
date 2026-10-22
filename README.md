@@ -164,8 +164,49 @@ Take them from the hosting control panel for the `prostudio.my` account
 > Those belong to the `apps.sabahbuskers.my` account, which is a different
 > server from `prostudio.my`. Uploading with them targets the wrong site.
 
-`.github/workflows/deploy.yml` automates this once the four repository secrets
-below exist (repo → Settings → Secrets and variables → Actions):
+### How the site actually deploys
+
+**Every push to `main` goes live automatically.** hPanel's Git integration is
+connected to this repository and pulls it into the public web root — no
+workflow, no secrets to manage, nothing to remember. A push is usually on the
+live site within a minute.
+
+Verify it like this:
+
+```sh
+git push origin main
+curl -sI https://prostudio.my/ | grep -i last-modified
+```
+
+The timestamp should be seconds old. If it is not, the Git integration has
+stopped — check hPanel → Advanced → Git.
+
+Because the whole repository is deployed, **`.htaccess` is the public
+boundary**. It is what keeps the internal files out of reach:
+
+| Path | Response | Rule |
+|---|---|---|
+| `server.mjs`, `knowledge.json`, `package.json`, `README.md` | `403` | `FilesMatch` — deny by extension |
+| `docs/`, `data/`, `crm/`, `scripts/`, `deploy-package/` | `404` | `RedirectMatch` |
+| `.git*`, `.env` | `404` | `RedirectMatch` |
+
+That last group was a real hole: `crm/agent.js` and `crm/agent-knowledge.js`
+were being served to anyone who asked for them until the `crm/` redirect was
+added. If you add a new top-level folder of internal files, add a
+`RedirectMatch` rule for it in the same commit.
+
+### The manual fallback workflow
+
+`.github/workflows/deploy.yml` is a **manual** workflow (Run workflow, not
+on-push) for the times the Git integration is not enough — the server's
+checkout is broken, or the site has to be republished to a different host. It
+builds an explicit package of the published files only and uploads it over
+FTPS. It deliberately has **no push trigger**: two mechanisms writing to the
+same directory at the same time is a race, and the Git integration already
+covers the automatic case.
+
+It needs four repository secrets (repo → Settings → Secrets and variables →
+Actions):
 
 | Secret | Value |
 | --- | --- |
@@ -206,5 +247,5 @@ To fix it, either:
   git remote set-url origin git@github.com:intelinestsolutions-svg/Studio-Pro.git
   ```
 
-Until one of those is done, the SEO fixes can still be pushed — only the
-workflow file is blocked.
+Until one of those is done, everything except the workflow file can still be
+pushed — and nothing is lost, because the site deploys from Git either way.
