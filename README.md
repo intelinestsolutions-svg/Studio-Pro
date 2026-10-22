@@ -175,5 +175,36 @@ below exist (repo → Settings → Secrets and variables → Actions):
 | `PROSTUDIO_FTP_PASSWORD` | the FTP password (masked) |
 
 The workflow checks the username against `prostudio.my` before uploading, so a
-wrong credential fails loudly rather than publishing to the wrong site. Note the
-workflow file can only be pushed by a token with the **Workflows** permission.
+wrong credential fails loudly rather than publishing to the wrong site.
+
+### Pushing the workflow file
+
+GitHub refuses to let a personal access token create or change a file under
+`.github/workflows/` unless the token carries the **`workflow`** scope. A token
+with only `repo` is rejected with:
+
+```
+! [remote rejected] main -> main (refusing to allow a Personal Access Token to
+create or update workflow `.github/workflows/deploy.yml` without `workflow` scope)
+```
+
+To fix it, either:
+
+- **Regenerate the token** — GitHub → Settings → Developer settings → Personal
+  access tokens → *Fine-grained tokens* → the token → **Permissions** →
+  *Workflows: Read and write* → regenerate. The old token stops working, so
+  update the macOS keychain with the new one:
+  ```sh
+  printf "protocol=https\nhost=github.com\nusername=intelinestsolutions-svg\npassword=<TOKEN>\n" \
+    | git credential-osxkeychain store
+  ```
+- **Or add an SSH key** — a key registered on the account can push workflow
+  files without any scope restriction:
+  ```sh
+  ssh-keygen -t ed25519 -C "marwan@prostudio.my"
+  pbcopy < ~/.ssh/id_ed25519.pub   # paste into GitHub → Settings → SSH keys
+  git remote set-url origin git@github.com:intelinestsolutions-svg/Studio-Pro.git
+  ```
+
+Until one of those is done, the SEO fixes can still be pushed — only the
+workflow file is blocked.
