@@ -1,0 +1,111 @@
+name: Publish Site (manual fallback)
+
+# The site already auto-deploys on every push: hPanel's Git integration is
+# connected to this repository and pulls main into the public web root. That
+# is the primary deploy path — do not add a push trigger here, or the two
+# mechanisms would write to the same directory at the same time.
+#
+# This workflow is the manual fallback, for when the server's checkout is
+# broken, or when the site has to be republished to a different host.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to publish
+        required: false
+        default: main
+
+# Only one deploy at a time; do not cancel a running upload half-way.
+concurrency:
+  group: deploy-manual
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+
+      # The site is plain HTML/CSS/JS, but the public web root must contain
+      # ONLY the published website — never the internal files (README, docs/,
+      # crm/, knowledge.json, server.mjs, data/, package.json). Building an
+      # explicit package is safer than trusting an exclude list, so we copy
+      # the allowed paths by name.
+      - name: Build deploy package (website files only)
+        run: |
+          set -e
+          rm -rf deploy-package
+          mkdir -p deploy-package
+
+          # Public pages + assets
+          cp index.html privacy.html 404.html deploy-package/
+          cp styles.css script.js i18n.js deploy-package/
+          cp site.webmanifest robots.txt sitemap.xml deploy-package/
+          cp -R assets deploy-package/
+
+          # .htaccess IS part of the site (404 page, gzip, caching, security
+          # headers, and the block on the internal directories) — it is
+          # deliberately not excluded.
+          cp .htaccess deploy-package/
+
+          # Guard: refuse to publish if anything internal slipped in.
+          for banned in README.md knowledge.json server.mjs package.json \
+                        package-lock.json .deployignore .vercelignore .gitignore; do
+            if [ -e "deploy-package/$banned" ]; then
+              echo "REFUSING TO DEPLOY: internal file present -> $banned"
+              exit 1
+            fi
+          done
+          for banned_dir in docs data crm scripts .github .git; do
+            if [ -e "deploy-package/$banned_dir" ]; then
+              echo "REFUSING TO DEPLOY: internal dir present -> $banned_dir"
+              exit 1
+            fi
+          done
+
+          test -f deploy-package/index.html || { echo "missing index.html"; exit 1; }
+          test -f deploy-package/styles.css || { echo "missing styles.css"; exit 1; }
+          echo "package ok:"
+          find deploy-package -maxdepth 1 -mindepth 1 | sort
+
+      # Guard: the FTP account must be the one that owns prostudio.my.
+      # A generic "HOSTINGER_*" set exists in the org but points at
+      # apps.sabahbuskers.my (a different server — see Slot-Booking/DEPLOY.md).
+      # Uploading the site with those would target the wrong host, so the
+      # username is checked against the domain before anything is sent.
+      - name: Verify credentials match prostudio.my
+        env:
+          USER: ${{ secrets.PROSTUDIO_FTP_USERNAME }}
+        run: |
+          if [ -z "$USER" ]; then
+            echo "PROSTUDIO_FTP_USERNAME is not set."
+            echo "Add the prostudio.my FTP credentials as repository secrets:"
+            echo "  PROSTUDIO_FTP_HOST / _PORT / _USERNAME / _PASSWORD"
+            echo "FTP Accounts in hPanel for the prostudio.my account."
+            exit 1
+          fi
+          case "$USER" in
+            *prostudio.my*) echo "FTP user targets prostudio.my: $USER" ;;
+            *) echo "REFUSING: FTP user '$USER' does not target prostudio.my."; exit 1 ;;
+          esac
+
+      - name: Upload to Hostinger (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.PROSTUDIO_FTP_HOST }}
+          port: ${{ secrets.PROSTUDIO_FTP_PORT }}
+          username: ${{ secrets.PROSTUDIO_FTP_USERNAME }}
+          password: ${{ secrets.PROSTUDIO_FTP_PASSWORD }}
+          # ftps = explicit TLS (AUTH TLS); plain "ftp" would send the
+          # password in cleartext. Hostinger has no implicit TLS on port 21.
+          protocol: ftps
+          # We connect by IP, so cert hostname verification would fail.
+          security: loose
+          timeout: 120000
+          server-dir: /public_html/
+          local-dir: deploy-package/
+          # Leave files that exist only on the server (e.g. .well-known) alone.
+          dangerous-clean-slate: false
