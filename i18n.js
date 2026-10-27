@@ -18,7 +18,7 @@
     'nav.care': 'Pelan Penjagaan',
     'nav.work': 'Hasil Kerja',
     'nav.news': 'Buletin',
-    'nav.cta': 'Sebut harga',
+    'nav.cta': 'Dapatkan Sebut Harga',
 
     'hero.eyebrow': 'Studio reka bentuk web · Kota Kinabalu, Sabah',
     'hero.title': 'Laman web yang terlihat profesional — dan benar-benar dapat memikat pelanggan.',

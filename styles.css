@@ -135,7 +135,7 @@ button { font: inherit; }
 .brand-name { font-size: 1.2rem; letter-spacing: -.02em; }
 .brand-name span { color: var(--accent); }
 
-.nav { display: flex; align-items: center; gap: 30px; }
+.nav { display: flex; align-items: center; gap: 24px; flex-wrap: nowrap; }
 .nav > a {
   color: var(--ink); font-size: .95rem; font-weight: 500;
   text-decoration: none; position: relative; padding: 4px 0;
@@ -154,9 +154,11 @@ button { font: inherit; }
    weight instead of inheriting the flat link styling. */
 .nav > a.nav-cta {
   background: var(--ink); color: #fff !important;
-  padding: 10px 20px; border-radius: 999px; font-weight: 600;
+  padding: 9px 18px; border-radius: 999px; font-weight: 600;
   box-shadow: 0 6px 18px rgba(11,18,32,.22);
   transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .nav > a.nav-cta:hover { background: #1b2740; text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(11,18,32,.28); }
 
@@ -1022,8 +1024,9 @@ button { font: inherit; }
 .aiw-panel {
   position: relative;
   display: flex; flex-direction: column; overflow: hidden;
-  width: min(408px, calc(100vw - 32px));
-  height: min(640px, calc(100dvh - 132px));
+  width: min(380px, calc(100vw - 20px));
+  height: calc(100dvh - 120px);
+  max-height: calc(100dvh - 120px);
   background: #fff; border: 1px solid var(--line); border-radius: 16px;
   box-shadow: var(--shadow-lg);
   animation: aiwIn .18s var(--ease);
@@ -1123,7 +1126,15 @@ button { font: inherit; }
   .nav > a:last-child { border-bottom: none; }
   /* justify-content, not text-align: the drawer link is a flex container, so
      text-align would not centre the label within the full-width bar */
-  .nav > a.nav-cta { text-align: center; justify-content: center; margin-top: 12px; white-space: normal; }
+  .nav > a.nav-cta {
+    text-align: center;
+    justify-content: center;
+    margin-top: 12px;
+    white-space: nowrap;
+    align-self: stretch;
+    width: 100%;
+    flex-shrink: 0;
+  }
   .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -1197,11 +1208,11 @@ button { font: inherit; }
   .float-card { display: none; }
   .aiw { right: 14px; bottom: 14px; }
   .aiw-label { display: none; }
-  .aiw-panel { width: calc(100vw - 28px); height: min(560px, calc(100dvh - 118px)); }
+  .aiw-panel { width: calc(100vw - 12px); height: calc(100dvh - 96px); max-height: calc(100dvh - 96px); right: 6px; bottom: 84px; }
   .lightbox { padding: 12px; }
 
   /* When the sticky CTA bar is showing, lift the floating buttons above it */
-  body.sticky-on .aiw { bottom: 88px; }
+  body.sticky-on .aiw { bottom: 98px; }
   body.sticky-on .whatsapp-float { bottom: 168px; }
 }
 

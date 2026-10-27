@@ -229,23 +229,41 @@ with only `repo` is rejected with:
 create or update workflow `.github/workflows/deploy.yml` without `workflow` scope)
 ```
 
-To fix it, either:
+This repository therefore pushes over **SSH**, which has no scope restrictions
+at all — a registered SSH key may create and change workflow files.
 
-- **Regenerate the token** — GitHub → Settings → Developer settings → Personal
-  access tokens → *Fine-grained tokens* → the token → **Permissions** →
-  *Workflows: Read and write* → regenerate. The old token stops working, so
-  update the macOS keychain with the new one:
-  ```sh
-  printf "protocol=https\nhost=github.com\nusername=intelinestsolutions-svg\npassword=<TOKEN>\n" \
-    | git credential-osxkeychain store
-  ```
-- **Or add an SSH key** — a key registered on the account can push workflow
-  files without any scope restriction:
-  ```sh
-  ssh-keygen -t ed25519 -C "marwan@prostudio.my"
-  pbcopy < ~/.ssh/id_ed25519.pub   # paste into GitHub → Settings → SSH keys
-  git remote set-url origin git@github.com:intelinestsolutions-svg/Studio-Pro.git
-  ```
+The key is generated once per machine and pinned to this repository only:
 
-Until one of those is done, everything except the workflow file can still be
-pushed — and nothing is lost, because the site deploys from Git either way.
+```sh
+# 1. one deploy key for this machine
+ssh-keygen -t ed25519 -C "marwan@prostudio.my" -f ~/.ssh/github_studio_pro
+
+# 2. register the public half on GitHub
+#    repo → Settings → Deploy keys → Add deploy key (tick "Allow write access")
+pbcopy < ~/.ssh/github_studio_pro.pub
+```
+
+Then point the repository at it. `core.sshCommand` is set **locally** (not
+globally) so every other repository on the machine keeps its own SSH config:
+
+```sh
+git remote set-url origin git@github.com:intelinestsolutions-svg/Studio-Pro.git
+git config --local core.sshCommand \
+  "ssh -i $HOME/.ssh/github_studio_pro -o IdentitiesOnly=yes"
+```
+
+Check it before pushing:
+
+```sh
+ssh -T git@github.com            # → "Hi marwan! You've successfully authenticated"
+git push origin main
+```
+
+If the deploy key is ever rotated, replace the file at
+`~/.ssh/github_studio_pro`, remove the old key under *Settings → Deploy keys*,
+and add the new `.pub` contents. Nothing in the repository has to change — the
+path lives in the local git config, not in a tracked file.
+
+Until the key is registered, everything except the workflow file can still be
+pushed over SSH — and nothing is lost, because the site deploys from Git
+either way.
