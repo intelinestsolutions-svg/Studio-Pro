@@ -22,8 +22,7 @@
 
     'hero.eyebrow': 'Reka bentuk UX/UI + wireframe · Reka bentuk web · SEO · Kota Kinabalu, Sabah',
     'hero.title': 'Laman web yang terlihat profesional — dan benar-benar dapat memikat pelanggan.',
-    'hero.lead': 'Studio Pro mereka bentuk dan mengekod laman web tersuai yang pantas untuk perniagaan di Sabah — kemudian memastikannya selamat, sentiasa dikemas kini dan mudah ditemui dalam carian, dengan satu Pelan Penjagaan bulanan yang ringkas.',
-    'hero.cta1': 'Sebut harga percuma',
+    'hero.lead': 'Studio Pro mereka bentuk dan mengekod laman web tersuai yang pantas untuk perniagaan di Sabah — kemudian memastikannya selamat, sentiasa dikemas kini dan mudah ditemui dalam carian, dengan satu Pelan Penjagaan bulanan yang ringkas. Tiada templat, tiada kejutan, tiada ikatan.',    'hero.cta1': 'Sebut harga percuma',
     'hero.cta2': 'Lihat hasil kerja kami',
     'hero.p1': 'Reka bentuk tersuai — bukan templat',
     'hero.p2': 'Harga tetap, dipersetujui lebih awal',
