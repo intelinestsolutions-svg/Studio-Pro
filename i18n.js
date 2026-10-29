@@ -20,7 +20,7 @@
     'nav.news': 'Buletin',
     'nav.cta': 'Dapatkan Sebut Harga',
 
-    'hero.eyebrow': 'Studio reka bentuk web · Kota Kinabalu, Sabah',
+    'hero.eyebrow': 'Reka bentuk UX/UI + wireframe · Reka bentuk web · SEO · Kota Kinabalu, Sabah',
     'hero.title': 'Laman web yang terlihat profesional — dan benar-benar dapat memikat pelanggan.',
     'hero.lead': 'Studio Pro mereka bentuk dan mengekod laman web tersuai yang pantas untuk perniagaan di Sabah — kemudian memastikannya selamat, sentiasa dikemas kini dan mudah ditemui dalam carian, dengan satu Pelan Penjagaan bulanan yang ringkas.',
     'hero.cta1': 'Sebut harga percuma',

@@ -156,7 +156,7 @@ export const OBJECTIONS = [
     id: 'trust',
     match: ['who are you', 'company', 'trust', 'legit', 'scam', 'reference', 'review', 'studio pro'],
     reply:
-      'Studio Pro is a web design and software studio based in Kota Kinabalu, Sabah (prostudio.my). We have been building websites and business systems for local companies since our founding, and the ERM runs live at crm.prostudio.my. You are welcome to visit us or book a demo before paying anything.',
+      'Studio Pro is a web design studio based in Kota Kinabalu, Sabah (prostudio.my), specialising in UX/UI design + wireframes, web design and SEO optimisation. We have been building websites and business systems for local companies since our founding, and the ERM runs live at crm.prostudio.my. You are welcome to visit us or book a demo before paying anything.',
     followUp: 'Would you like me to arrange a demo?',
   },
   {
