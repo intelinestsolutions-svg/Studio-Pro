@@ -104,6 +104,8 @@ competitors (freelancers, DIY templates and KK agencies). The customer-facing su
 generic — no competitor is named. The detailed derivation lives in the owner's private
 pricing notes (kept outside this repo).
 
+Billing rule: website builds require a **50% upfront deposit** to start, with the balance due on launch. Care Plans are billed monthly, or annually with 2 months free.
+
 ---
 
 ## Design notes (locked in)
