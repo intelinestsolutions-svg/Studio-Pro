@@ -35,7 +35,7 @@
 
     'why.eyebrow': 'Kenapa Studio Pro',
     'why.title': 'Boleh dipercayai, tempatan dan harga tetap dari awal',
-    'why.sub': 'Lebih peribadi daripada agensi. Lebih boleh dipercayai daripada freelancer. Lebih profesional daripada DIY.',
+    'why.sub': 'Lebih peribadi daripada agensi. Lebih boleh dipercayai daripada freelancer. Lebih kemas daripada DIY.',
     'why.f1t': 'Harga tetap, tiada kejutan',
     'why.f1d': 'Semua harga kami tersenarai. Anda tahu jumlahnya sebelum kami mula, dan jumlah itu tidak berubah.',
     'why.f2t': 'Pantas secara lalai',
@@ -168,7 +168,7 @@
     'wk.c6': 'Laman web aplikasi dan aliran pendaftaran.',
 
     'pr.eyebrow': 'Cara ia berfungsi',
-    'pr.title': 'Mudah, harga tetap dan pantas',
+    'pr.title': 'Mudah, jujur dan pantas',
     'pr.sub': 'Daripada mesej pertama hingga laman web yang siap dan terjaga dalam beberapa minggu — bukan bulan.',
     'pr.s1t': 'Sebut harga percuma',
     'pr.s1d': 'Beritahu kami tentang perniagaan dan matlamat anda. Kami balas dalam satu hari bekerja dengan harga tetap.',
@@ -208,7 +208,7 @@
     'ph.message': 'Laman web baharu, reka bentuk semula, Pelan Penjagaan…',
 
     'ct.eyebrow': 'Mula sekarang',
-    'ct.title': 'Mari bina sesuatu yang berkesan',
+    'ct.title': 'Mari bina sesuatu yang hebat bersama',
     'ct.sub': 'Beritahu kami tentang perniagaan anda dan apa yang anda perlukan. Kami balas dalam satu hari bekerja dengan harga tetap dan langkah seterusnya yang jelas.',
     'ct.phone': 'Telefon / WhatsApp',
     'ct.email': 'E-mel',
@@ -220,7 +220,7 @@
     'ct.btn': 'Hantar pertanyaan',
     'ct.trust': 'Kami akan balas dalam 1 hari bekerja. Tiada obligasi, tiada spam. Butiran anda kekal peribadi.',
 
-    'ft.tagline': 'Reka bentuk &amp; pembangunan web.<br />Kota Kinabalu, Sabah, Malaysia.',
+    'ft.tagline': 'Reka bentuk &amp; pembangunan web.<br />Dibuat tangan di Kota Kinabalu, Sabah.',
     'ft.note': 'Kami membina laman web profesional yang membantu perniagaan anda berkembang.',
     'ft.explore': 'Jelajah',
     'ft.builds': 'Pembinaan laman web',
@@ -301,7 +301,7 @@
 
     'faq.eyebrow': 'Soalan lazim',
     'faq.title': 'Semua yang anda perlu tahu',
-    'faq.sub': 'Jawapan terus. Tiada jargon. Jika soalan anda tidak ada di sini, <a href="#contact">tanya kami terus</a>.',
+    'faq.sub': 'Jawapan terus, tiada jargon. Jika soalan anda tidak ada di sini, <a href="#contact">tanya kami sahaja</a>.',
     'faq.q1': 'Berapa lama masa yang diperlukan untuk laman web?',
     'faq.a1': 'Starter: ~2 minggu. Business: ~3–4 minggu. Pro/Commerce: ~5–8 minggu. Kami setujui garis masa secara bertulis sebelum mula.',
     'faq.q2': 'Apa maksud "harga tetap" sebenarnya?',
