@@ -132,6 +132,11 @@
     "Care Plans billed monthly, or annually with 2 months free",
     "Ad spend, premium domains and third-party licences are pass-through, never included"
   ],
+  "live_agent": {
+    "whatsapp": "+6016-320 3290",
+    "link": "https://wa.me/60163203290",
+    "note": "When a visitor asks to speak to a human or live agent, hand them this number."
+  },
   "process": [
     "1. Free quote — tell us your business and goal; fixed price reply within 1 working day",
     "2. Discovery — a short call, then we recommend the right build and Care Plan",
