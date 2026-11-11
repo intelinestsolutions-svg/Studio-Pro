@@ -44,7 +44,7 @@
     'why.f3d': 'Asas SEO on-page dan SEO tempatan disertakan, supaya pelanggan berhampiran dapat menemui anda.',
     'why.f4t': 'Sokongan yang menjawab',
     'why.f4d': 'Satu orang untuk dihubungi yang mengenali laman anda — dan Pelan Penjagaan yang menjaganya setiap bulan.',
-    'why.standards': '<strong>Kami amalkan apa yang kami dakwa.</strong> Laman web ini dimuatkan dengan pantas dan memperoleh 100/100 dalam Lighthouse untuk Kebolehcapaian, Amalan Terbaik dan SEO — piawaian yang sama yang kami bina untuk setiap pelanggan.',
+    'why.standards': '<strong>Kami sendiri amalkan apa yang kami sarankan.</strong> Laman web ini dimuatkan dengan pantas dan memperoleh 100/100 dalam Lighthouse untuk Kebolehcapaian, Amalan Terbaik dan SEO — piawaian yang sama yang kami bina untuk setiap pelanggan.',
 
     'sv.eyebrow': 'Pembinaan laman web',
     'sv.title': 'Pilih pakej yang sesuai dengan perniagaan anda',

@@ -5,6 +5,66 @@
 (function () {
   'use strict';
 
+  /* ---------- Subtle interactive hero field ---------- */
+  var canvas = document.getElementById('heroCanvas');
+  if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var ctx = canvas.getContext('2d');
+    var hero = canvas.closest('.hero');
+    var points = [];
+    var pointer = { x: -1000, y: -1000 };
+    var frame = 0;
+    var resizeField = function () {
+      var rect = hero.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(90, Math.floor(rect.width * rect.height / 15500));
+      points = Array.from({ length: count }, function () {
+        return { x: Math.random() * rect.width, y: Math.random() * rect.height,
+          r: Math.random() * 1.6 + .35, vx: (Math.random() - .5) * .18,
+          vy: (Math.random() - .5) * .18, a: Math.random() * .5 + .12 };
+      });
+    };
+    var drawField = function () {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      points.forEach(function (p, i) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        var dx = pointer.x - p.x, dy = pointer.y - p.y;
+        var distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 130) { p.x -= dx * .0018; p.y -= dy * .0018; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,210,77,' + (p.a + (distance < 130 ? .35 : 0)) + ')';
+        ctx.fill();
+        for (var j = i + 1; j < points.length; j++) {
+          var q = points[j], x = p.x - q.x, y = p.y - q.y;
+          var d = Math.sqrt(x * x + y * y);
+          if (d < 105) {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = 'rgba(255,210,77,' + ((1 - d / 105) * .11) + ')';
+            ctx.lineWidth = .65; ctx.stroke();
+          }
+        }
+      });
+      frame = window.requestAnimationFrame(drawField);
+    };
+    hero.addEventListener('pointermove', function (e) {
+      var rect = hero.getBoundingClientRect(); pointer.x = e.clientX - rect.left; pointer.y = e.clientY - rect.top;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () { pointer.x = -1000; pointer.y = -1000; });
+    window.addEventListener('resize', resizeField, { passive: true });
+    resizeField(); drawField();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { window.cancelAnimationFrame(frame); }
+      else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) drawField();
+    });
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
