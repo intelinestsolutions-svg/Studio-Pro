@@ -1489,17 +1489,47 @@ a { color: var(--primary); }
   .page-head h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
 }
 
-/* Compact vertical rhythm from header through every page section. */
+/* =========================================================
+   VERTICAL RHYTHM — header → hero and section-to-section spacing
+   Kept last on purpose so it wins over the theme overrides above.
+   ========================================================= */
+
+/* The hero starts almost immediately under the sticky header, and its
+   internal gaps shrink in the same proportion so the copy reads as one
+   block instead of drifting down the page. */
 .hero {
   min-height: auto;
-  padding: clamp(26px, 3vw, 40px) 0 clamp(28px, 3.5vw, 44px);
+  padding: clamp(14px, 1.6vw, 22px) 0 clamp(24px, 3vw, 34px);
 }
-.section { padding: clamp(36px, 4vw, 54px) 0; }
-.page-head { padding: clamp(24px, 3vw, 36px) 0 16px; }
-.section-nf { padding: clamp(42px, 6vh, 72px) 0 clamp(44px, 6vh, 76px); }
+.hero .eyebrow { margin-bottom: 12px; }
+.hero h1 { margin-bottom: 18px; }
+.hero .lead { margin-bottom: 24px; }
+.hero-actions { margin-bottom: 24px; }
+.trust-bar { margin-top: 30px; padding-top: 22px; }
+
+/* One consistent section rhythm: ~44px between sections and 36px from a
+   section heading to the content it introduces. */
+.section { padding: clamp(30px, 3.2vw, 44px) 0; }
+.section-head { margin-bottom: clamp(28px, 3.2vw, 38px); }
+.standards { margin-top: clamp(24px, 2.8vw, 34px); }
+.notice { margin-top: 24px; }
+.addons { margin-top: 24px; }
+.notice + .addons { margin-top: 12px; }
+.page-head { padding: clamp(18px, 2.4vw, 28px) 0 14px; }
+.section-nf { padding: clamp(40px, 5.5vh, 64px) 0 clamp(42px, 5.5vh, 68px); }
+
+/* Below 940px the hero becomes a single column with the headline first.
+   The dark theme's grid override had kept two cramped columns on phones
+   and put the mockup above the copy — which pushed the real content far
+   down the page. */
+@media (max-width: 940px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .hero-copy { order: 0; }
+  .hero-visual { order: 1; max-width: 540px; margin: 0 auto; }
+}
 @media (max-width: 760px) {
-  .hero { padding: 24px 0 28px; }
-  .section { padding: 40px 0; }
-  .page-head { padding: 24px 0 14px; }
-  .section-nf { padding: 44px 0 48px; }
+  .hero { padding: 16px 0 24px; }
+  .section { padding: 30px 0; }
+  .section-head { margin-bottom: 26px; }
+  .hero-grid { gap: 22px; }
 }
