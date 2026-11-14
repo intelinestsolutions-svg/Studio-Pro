@@ -8,7 +8,12 @@ ErrorDocument 404 /404.html
 # ---- Keep project / internal files out of the public website ----
 # Pricing logic, README, knowledge base, server code and the newsletter/enquiry
 # data are for the owner's use only — never public.
-<FilesMatch "(^\.|\.(md|markdown|mjs|json|ya?ml|toml|log|env|csv)$|^(README|LICENSE|CHANGELOG))">
+<FilesMatch "(^\.|\.(markdown|mjs|json|ya?ml|toml|log|env|csv)$|^(README|LICENSE|CHANGELOG))">
+  Require all denied
+</FilesMatch>
+
+# Publish only the explicitly curated homepage Markdown alternative.
+<FilesMatch "^(?!index\.md$).+\.md$">
   Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/data(/|$)
@@ -42,10 +47,14 @@ RedirectMatch 404 ^/\.env
 # ---- Correct MIME type for the web manifest ----
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
+  AddType text/markdown .md
 </IfModule>
 
 # ---- Basic security headers ----
 <IfModule mod_headers.c>
+  Header set Link "</llms.txt>; rel=describedby"
+  Header add Link "</index.md>; rel=alternate; type=text/markdown"
+  Header set Content-Signal "search=yes, ai-train=no"
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"

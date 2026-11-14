@@ -1,0 +1,19 @@
+# Studio Pro
+
+> Studio Pro designs and hand-codes fast, accessible, SEO-ready websites for businesses in Kota Kinabalu, Sabah, Malaysia. It also provides hosting, maintenance, security, updates, backups, and local SEO through monthly Care Plans.
+
+## Important pages
+- [Home](https://prostudio.my/)
+- [About Studio Pro](https://prostudio.my/#why)
+- [Website design and development services](https://prostudio.my/#services)
+- [Care Plans](https://prostudio.my/#care-plans)
+- [Selected work](https://prostudio.my/#work)
+- [Frequently asked questions](https://prostudio.my/#faq)
+- [Contact and request a quote](https://prostudio.my/#contact)
+- [Privacy Policy](https://prostudio.my/privacy.html)
+- [Homepage in Markdown](https://prostudio.my/index.md)
+
+## Contact
+- Phone / WhatsApp: +60 13-869 9933
+- Email: sales@prostudio.my
+- Address: F-8-1, Block F, Cyber City Apartment 2, 88200 Kota Kinabalu, Sabah, Malaysia

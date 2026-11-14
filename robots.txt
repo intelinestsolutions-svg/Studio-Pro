@@ -1,10 +1,15 @@
 User-agent: *
 Allow: /
 
+# Allow search indexing; do not permit AI model training on site content.
+Content-Signal: search=yes, ai-train=no
+
 # Internal project files — not part of the website
 Disallow: /data/
 Disallow: /docs/
 Disallow: /*.md
+Allow: /index.md
+Allow: /llms.txt
 Disallow: /README.md
 Disallow: /knowledge.json
 Disallow: /server.mjs

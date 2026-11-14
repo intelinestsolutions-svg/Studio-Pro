@@ -13,7 +13,8 @@
   var MS = {
     'a11y.skip': 'Langkau ke kandungan',
 
-    'nav.why': 'Kenapa kami',
+    'nav.why': 'Tentang kami',
+    'contact.link': 'Hubungi',
     'nav.web': 'Laman Web',
     'nav.care': 'Pelan Penjagaan',
     'nav.work': 'Hasil Kerja',

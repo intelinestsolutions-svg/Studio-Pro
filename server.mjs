@@ -25,6 +25,7 @@ const PORT = Number(process.env.PORT) || 8080;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
@@ -278,6 +279,7 @@ const INTERNAL_EXT_RE  = /\.(md|markdown|mjs|json|ya?ml|toml|log|env|csv)$/i;
 const INTERNAL_NAME_RE = /^(readme|license|changelog|package(-lock)?\.json)$/i;
 
 function isInternalPath(rel) {
+  if (rel === '/index.md' || rel === 'index.md') return false;
   const parts = rel.split('/').filter(Boolean);
   if (parts.some((p) => p.startsWith('.'))) return true;  // dotfiles & dot-dirs (.git/, .htaccess, .gitignore)
   if (parts[0] === 'data' || parts[0] === 'docs') return true;  // subscription data / internal docs
@@ -316,7 +318,11 @@ async function serveStatic(req, res, pathname) {
       info = await stat(filePath);
     }
     const type = MIME[extname(filePath).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': type, 'Content-Length': info.size });
+    res.writeHead(200, {
+      'Content-Type': type,
+      'Content-Length': info.size,
+      'Link': '</llms.txt>; rel="describedby", </index.md>; rel="alternate"; type="text/markdown"'
+    });
     createReadStream(filePath).pipe(res);
   } catch {
     return send404(res);
