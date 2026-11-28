@@ -65,6 +65,28 @@
     });
   }
 
+  /* ---------- Cinematic hero headline reveal ---------- */
+  var heroTitle = document.querySelector('.hero h1');
+  if (heroTitle) {
+    var previousTitle = '';
+    var animateHeroTitle = function () {
+      var title = heroTitle.textContent.replace(/\s+/g, ' ').trim();
+      if (!title || title === previousTitle) return;
+      previousTitle = title;
+      heroTitle.setAttribute('aria-label', title);
+      heroTitle.innerHTML = title.split(' ').map(function (word, index) {
+        return '<span class="hero-word" aria-hidden="true" style="--word-index:' + index + '">' + word + '</span>';
+      }).join(' ');
+      heroTitle.classList.remove('hero-title-animate');
+      void heroTitle.offsetWidth;
+      heroTitle.classList.add('hero-title-animate');
+    };
+    animateHeroTitle();
+    if ('MutationObserver' in window) {
+      new MutationObserver(animateHeroTitle).observe(heroTitle, { childList: true, subtree: true, characterData: true });
+    }
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
